@@ -1,0 +1,76 @@
+{
+  "version": "sugar-rwa-test-v1",
+  "chainId": 84532,
+  "token": {
+    "name": "Sugar Equity (Base Sepolia Test)",
+    "symbol": "tSUGAR",
+    "total": "100000000",
+    "decimals": 18
+  },
+  "cash": {
+    "name": "Sugar RWA Mock USD",
+    "symbol": "MockUSDC",
+    "decimals": 6
+  },
+  "ledger": {
+    "version": "synthetic-v1",
+    "batch": "presale-demo-v1",
+    "cliffSeconds": 180,
+    "releaseSeconds": 180,
+    "startDelaySeconds": 90,
+    "localStart": "2024-08-31T00:00:00Z",
+    "cliffMonths": 6,
+    "releaseMonths": 6,
+    "rows": [
+      {
+        "id": "synthetic-presale-A",
+        "role": "investorA",
+        "amount": "600000"
+      },
+      {
+        "id": "synthetic-presale-B",
+        "role": "investorB",
+        "amount": "400000"
+      }
+    ]
+  },
+  "lock": {
+    "durationSeconds": 180,
+    "demoAmount": "100"
+  },
+  "dividend": {
+    "cash": "1000",
+    "baseBps": 5000,
+    "durationSeconds": 120,
+    "rule": "v1-time-share-linear",
+    "eligible": [
+      "direct",
+      "presale-beneficial",
+      "official-lock"
+    ],
+    "reward": [
+      "unvested-presale",
+      "active-lock"
+    ],
+    "emptyPool": "unallocated",
+    "reserve": "excluded",
+    "earlyExit": "prohibited"
+  },
+  "goods": {
+    "name": "Test White Sugar 1 Tonne",
+    "symbol": "tSUGAR-G1",
+    "grade": "Demo refined white sugar",
+    "kilogramsPerUnit": 1000,
+    "price": "500",
+    "fee": "0",
+    "warehouseUnits": 100,
+    "warehouseLimitBps": 8000,
+    "supplyUnits": 80,
+    "otherCommitments": 0,
+    "quoteSeconds": 604800,
+    "reportSeconds": 604800,
+    "pickupSeconds": 86400,
+    "orderUnits": 10,
+    "deliveryUnits": 3
+  }
+}
