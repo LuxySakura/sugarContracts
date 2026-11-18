@@ -63,11 +63,13 @@ async function main() {
   const state = existsSync(journal) ? JSON.parse(readFileSync(journal, "utf8")) : {
     environment: "test", chainId: profile.chainId, deploymentId, profileVersion: profile.version, abiVersion: "v1",
     sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], {encoding: "utf8"}).trim(),
-    explorer: baseSepolia.blockExplorers.default.url, rpcEnvironment: "BASE_SEPOLIA_RPC_URL", actors,
+    explorer: baseSepolia.blockExplorers.default.url, rpcEnvironment: "BASE_SEPOLIA_RPC_URL",
+    publicRpc: baseSepolia.rpcUrls.default.http[0], actors,
     cashDecimals: profile.cash.decimals, contracts: {}, transactions: {},
   };
   assert.equal(state.chainId, profile.chainId, "Journal belongs to another chain");
   assert.deepEqual(state.actors, actors, "Journal belongs to different actors");
+  state.publicRpc ??= baseSepolia.rpcUrls.default.http[0];
   const persist = () => atomic(journal, state);
   const wallet = (signer) => createWalletClient({account: signer, chain: baseSepolia, transport});
   async function transaction(name, send) {
