@@ -41,12 +41,10 @@ describe("PreSale", function () {
         // 部署 代币合约
         const sugarCoin = await viem.deployContract(
             "SugarCoin",
-            [owner.account.address]
+            [owner.account.address, "SugarCoin", "SUGAR", 1_000_000n]
         )
 
         // 获取转账权限
-        const TRANSFER_ROLE = await sugarCoin.read.TRANSFER_ROLE();
-
         // 部署 预售合约
         const presale = await viem.deployContract(
             "Presale",
@@ -59,8 +57,6 @@ describe("PreSale", function () {
         );
 
         // 赋予 预售合约 转账权限
-        await sugarCoin.write.grantRole([TRANSFER_ROLE, presale.address]);
-
         // 给预售合约转入代币
         const tokensToSell = parseEther("100000"); // 转入 10万个代币
         await sugarCoin.write.transfer([presale.address, tokensToSell]);
@@ -101,7 +97,7 @@ describe("PreSale", function () {
             );
 
             // 3. 调用 buyWithETH
-            await presaleAsBuyer.write.buyWithETH([], { value: ethAmountToPay });
+            await presaleAsBuyer.write.buyWithETH({ value: ethAmountToPay });
 
             // 4. 验证结果
             const expectedTokenAmount = parseEther("60000");
@@ -126,7 +122,7 @@ describe("PreSale", function () {
 
             // 尝试发送 0 ETH
             await expect(
-                presaleAsBuyer.write.buyWithETH([], { value: 0n })
+                presaleAsBuyer.write.buyWithETH({ value: 0n })
             ).to.be.rejectedWith("Send ETH");
         });
 
@@ -149,7 +145,7 @@ describe("PreSale", function () {
             const balanceBefore = await publicClient.getBalance({ address: presale.address });
 
             // 购买
-            await presaleAsBuyer.write.buyWithETH([], { value: ethAmount });
+            await presaleAsBuyer.write.buyWithETH({ value: ethAmount });
 
             // 记录合约之后的余额
             const balanceAfter = await publicClient.getBalance({ address: presale.address });
@@ -250,7 +246,7 @@ describe("PreSale", function () {
     });
 
     // Admin Func Tests
-    describe.skip("Admin Functions", function () {
+    describe("Admin Functions", function () {
         // 检查是否成功提取资金
         it("Should allow owner to withdraw USDT funds", async function () {
             const { presale, usdt, buyer, owner } = await networkHelpers.loadFixture(deployPresaleFixture);
@@ -330,7 +326,7 @@ describe("PreSale", function () {
     });
 
     // 前端查询ETH Price
-    describe.skip("ETH/USD Price Feed", async function () {
+    describe("ETH/USD Price Feed", async function () {
         it("Should emit the proper ETH/USD Price", async function () {
             const { presale } = await networkHelpers.loadFixture(deployPresaleFixture)
             const price = await presale.read.getTokensAmountPerETH();

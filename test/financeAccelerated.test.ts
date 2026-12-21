@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {it} from "node:test";
+import {network} from "hardhat";
+import {numberToHex} from "viem";
+
+it("rehearses a one-minute maturity, keeps UTC buckets and rejects short terms on the regular book", async () => {
+  const {viem, networkHelpers: h} = await network.connect("hardhatMainnet");
+  const [admin, issuer, finance, holder] = await viem.getWalletClients();
+  const cash = await viem.deployContract("MockERC20", ["Test USD", "USD", 6]);
+  const principal = 365_000_000n, interest = 50_000n;
+  const args = [cash.address, principal, admin.account.address, issuer.account.address, finance.account.address] as const;
+  const regular = await viem.deployContract("FinancingBatches", args);
+  const fast = await viem.deployContract("AcceleratedFinancingBatches", args);
+  const id = numberToHex(1, {size: 32}), document = numberToHex(2, {size: 32});
+  const opens = BigInt(await h.time.latest()) + 60n, closes = opens + 60n;
+  const start = closes + 45n, maturity = start + 60n;
+  const terms = {document, recipient: finance.account.address, opens, closes, start, maturity,
+    annualBps: 500, yearDays: 365, minimum: principal, maximum: principal};
+  const asIssuer = {account: issuer.account}, asFinance = {account: finance.account}, asHolder = {account: holder.account};
+  await assert.rejects(regular.write.offer([id, terms], asIssuer), /Invalid dates/);
+  await assert.rejects(fast.write.offer([id, {...terms, maturity: maturity - 1n}], asIssuer), /Invalid dates/);
+  await fast.write.offer([id, terms], asIssuer);
+  await fast.write.setLimit([id, holder.account.address, principal], asIssuer);
+  await cash.write.mint([holder.account.address, principal]);
+  await cash.write.approve([fast.address, principal], asHolder);
+  await h.time.increaseTo(opens);
+  await fast.write.subscribe([id, document, principal], asHolder);
+  await h.time.increaseTo(closes);
+  await fast.write.activate([id], asFinance);
+  await cash.write.mint([finance.account.address, interest]);
+  await cash.write.approve([fast.address, principal + interest], asFinance);
+  await fast.write.fund([id, principal, interest], asFinance);
+  const utcDay = maturity / 86_400n;
+  assert.equal(await fast.read.dueByUtcDay([utcDay]), principal + interest);
+  await h.time.increaseTo(maturity - 1n);
+  assert.deepEqual(await fast.read.claimable([id, holder.account.address]), [0n, 0n]);
+  await h.time.increaseTo(maturity);
+  assert.deepEqual(await fast.read.claimable([id, holder.account.address]), [principal, interest]);
+  await fast.write.claim([id], asHolder);
+  assert.equal(await cash.read.balanceOf([holder.account.address]), principal + interest);
+  assert.equal(await fast.read.dueByUtcDay([utcDay]), 0n);
+  assert.equal(await fast.read.reservedCash(), 0n);
+  await assert.rejects(fast.write.claim([id], asHolder), /Nothing payable/);
+});

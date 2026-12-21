@@ -34,4 +34,8 @@ contract MockV3Aggregator {
         latestAnswer = _answer;
         latestUpdatedAt = block.timestamp;
     }
+
+    function updateTimestamp(uint256 timestamp) external {
+        latestUpdatedAt = timestamp;
+    }
 }

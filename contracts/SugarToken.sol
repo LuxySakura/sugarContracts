@@ -8,22 +8,12 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
-/**
- * @title ISugarPriceOracle
- * @dev 预言机接口：用于获取当前的糖价
- */
 interface ISugarPriceOracle {
-    // 返回一吨糖的当前市场价格（假设以原生代币计价，例如ETH/BNB/POL，返回精度为18位）
     function getLatestPrice() external view returns (uint256);
-
-    // 返回一吨糖的当前美元价格，返回精度为18位
     function getLatestSugarUsdPricePerTon() external view returns (uint256);
 }
 
-/**
- * @title SugarCommodityToken (SUGAR)
- */
-contract SugarCommodityToken is ERC20, ERC20Burnable, AccessControl {
+contract SugarToken is ERC20, ERC20Burnable, AccessControl {
     using SafeERC20 for IERC20;
 
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
@@ -52,6 +42,7 @@ contract SugarCommodityToken is ERC20, ERC20Burnable, AccessControl {
         address _usdtAddress,
         uint256 _tokensPerTon
     ) ERC20("Sugar Token", "SGRT") {
+        require(defaultAdmin != address(0), "SugarToken: Invalid admin");
         require(_oracleAddress != address(0), "SugarToken: Invalid oracle address");
         require(_usdcAddress != address(0), "SugarToken: Invalid USDC address");
         require(_usdtAddress != address(0), "SugarToken: Invalid USDT address");
@@ -69,6 +60,7 @@ contract SugarCommodityToken is ERC20, ERC20Burnable, AccessControl {
     }
 
     function updateCapacity(uint256 newCapacity) external onlyRole(CAPACITY_MANAGER_ROLE) {
+        require(newCapacity >= totalSupply(), "SugarToken: Capacity below total supply");
         uint256 oldCapacity = maxMintableCapacity;
         maxMintableCapacity = newCapacity;
         emit CapacityUpdated(oldCapacity, newCapacity);
@@ -153,15 +145,21 @@ contract SugarCommodityToken is ERC20, ERC20Burnable, AccessControl {
 
     function withdrawFunds(address payable to) external onlyRole(FINANCIAL_ROLE) {
         uint256 balance = address(this).balance;
-        require(balance > 0, "SugarToken: No funds to withdraw");
-        (bool success, ) = to.call{value: balance}("");
-        require(success, "SugarToken: Withdraw failed");
+        _withdrawFunds(to, balance);
+    }
+
+    function withdrawFundsAmount(address payable to, uint256 amount) external onlyRole(FINANCIAL_ROLE) {
+        _withdrawFunds(to, amount);
     }
 
     function withdrawERC20(address token, address to) external onlyRole(FINANCIAL_ROLE) {
+        require(token != address(0), "SugarToken: Invalid token address");
         uint256 balance = IERC20(token).balanceOf(address(this));
-        require(balance > 0, "SugarToken: No token funds to withdraw");
-        IERC20(token).safeTransfer(to, balance);
+        _withdrawERC20(token, to, balance);
+    }
+
+    function withdrawERC20Amount(address token, address to, uint256 amount) external onlyRole(FINANCIAL_ROLE) {
+        _withdrawERC20(token, to, amount);
     }
 
     function mint(address to, uint256 amount) external onlyRole(MINTER_ROLE) {
@@ -177,6 +175,24 @@ contract SugarCommodityToken is ERC20, ERC20Burnable, AccessControl {
 
     function _validateCapacity(uint256 amount) internal view {
         require(totalSupply() + amount <= maxMintableCapacity, "SugarToken: Exceeds physical capacity");
+    }
+
+    function _withdrawFunds(address payable to, uint256 amount) internal {
+        require(to != address(0), "SugarToken: Invalid withdraw recipient");
+        require(amount > 0, "SugarToken: No funds to withdraw");
+        require(address(this).balance >= amount, "SugarToken: Insufficient funds");
+
+        (bool success, ) = to.call{value: amount}("");
+        require(success, "SugarToken: Withdraw failed");
+    }
+
+    function _withdrawERC20(address token, address to, uint256 amount) internal {
+        require(token != address(0), "SugarToken: Invalid token address");
+        require(to != address(0), "SugarToken: Invalid withdraw recipient");
+        require(amount > 0, "SugarToken: No token funds to withdraw");
+        require(IERC20(token).balanceOf(address(this)) >= amount, "SugarToken: Insufficient token funds");
+
+        IERC20(token).safeTransfer(to, amount);
     }
 
     function _calculateCost(uint256 amount, uint256 pricePerTon) internal view returns (uint256) {

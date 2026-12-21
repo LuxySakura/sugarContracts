@@ -1,7 +1,7 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
 const SugarTokenModule = buildModule("SugarTokenModule", (m) => {
-  const defaultAdmin = m.getAccount(0);
+  const defaultAdmin = m.getParameter("defaultAdmin", m.getAccount(0));
   const oracleAddress = m.getParameter(
     "oracleAddress",
     "0x0000000000000000000000000000000000000001",
@@ -14,9 +14,9 @@ const SugarTokenModule = buildModule("SugarTokenModule", (m) => {
     "usdtAddress",
     "0x0000000000000000000000000000000000000003",
   );
-  const tokensPerTon = m.getParameter("tokensPerTon", 1000n);
+  const tokensPerTon = m.getParameter("tokensPerTon", 1n);
 
-  const sugarToken = m.contract("SugarCommodityToken", [
+  const sugarToken = m.contract("SugarToken", [
     defaultAdmin,
     oracleAddress,
     usdcAddress,

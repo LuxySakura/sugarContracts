@@ -12,6 +12,12 @@ dotenv.config();
 const adminKey = process.env.PRIVATE_KEY_ADMIN || "";
 const sepoliaKey = process.env.SEPOLIA_PRIVATE_KEY || "";
 
+// Both profiles must exercise the same optimized vesting implementations.
+const compiler = {
+  version: "0.8.27",
+  settings: {optimizer: {enabled: true, runs: 200}},
+};
+
 export default defineConfig({
   plugins: [
     hardhatViem,
@@ -23,18 +29,8 @@ export default defineConfig({
   ],
   solidity: {
     profiles: {
-      default: {
-        version: "0.8.27",
-      },
-      production: {
-        version: "0.8.27",
-        settings: {
-          optimizer: {
-            enabled: true,
-            runs: 200,
-          },
-        },
-      },
+      default: compiler,
+      production: compiler,
     },
   },
   networks: {
@@ -65,6 +61,10 @@ export default defineConfig({
       url: process.env.BASE_RPC_URL || "https://mainnet.base.org",
       accounts: adminKey !== "" ? [adminKey] : [],
       chainId: 8453,
+      ignition: {
+        maxFeePerGas: process.env.BASE_IGNITION_MAX_FEE_PER_GAS ? BigInt(process.env.BASE_IGNITION_MAX_FEE_PER_GAS) : undefined,
+        maxPriorityFeePerGas: process.env.BASE_IGNITION_MAX_PRIORITY_FEE_PER_GAS ? BigInt(process.env.BASE_IGNITION_MAX_PRIORITY_FEE_PER_GAS) : undefined,
+      },
     },
   },
   chainDescriptors: {
@@ -92,6 +92,12 @@ export default defineConfig({
   verify: {
     etherscan: {
       apiKey: process.env.BASESCAN_API_KEY || "",
-    }
-  }
+    },
+    blockscout: {
+      enabled: false,
+    },
+    sourcify: {
+      enabled: false,
+    },
+  },
 });

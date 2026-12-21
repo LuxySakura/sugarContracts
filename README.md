@@ -1,68 +1,52 @@
 # Sugar Contracts
 
-基于最新版 Hardhat 3 初始化的 Solidity 合约仓库，已经整理好你当前的 `SugarCoin` 和 `Presale` 合约，并补好了测试与部署骨架。
+Sweet 的预售在 TGE 前关售，正式发行流程包含凭证、释放、质押、季度分红和商品履约。独立储备销售合约 `SugarReserveSale` 仅保留[源码](contracts/issuance/SugarReserveSale.sol)和[测试](test/reserveSale.test.ts)，未纳入部署。
 
-## 当前技术栈
+## 本地验证
 
-- Hardhat `3.2.0`
+在安装锁文件对应依赖的环境中运行 `pnpm run test:local`，再运行 `pnpm run typecheck`。前者按 production 编译配置生成 ABI 和类型，在 Hardhat 内存链执行测试。清理后需先重新编译再检查类型。
+
+## 技术栈
+
+- Hardhat 3
+- Hardhat Ignition
 - viem
-- TypeScript 配置文件与测试
-- OpenZeppelin Contracts `5.6.1`
-- 内置 Chainlink `AggregatorV3Interface` 接口
-- Ignition 部署模块
+- TypeScript
+- OpenZeppelin Contracts
+- Base / Base Sepolia 网络配置
 
 ## 目录结构
 
 ```text
 contracts/
-  Presale.sol
-  SugarCoin.sol
-  mocks/
-ignition/modules/
-test/
-hardhat.config.ts
+  issuance/                # 固定供应、预售、历史适配、释放与 LP 锁。独立储备销售仅保留源码和测试
+  distribution/            # SugarLockPool、官方质押、季度经营分配与更正
+  commodity/               # SugarGoodsToken、同质资源池、报价与履约
+  finance/                 # 现金认购融资批次
+  governance/              # 延时执行与现金财库
+  interfaces/              # 外部接口
+  mocks/                   # 本地测试替身
+  *.sol                    # 已有代币、预售、托管代理、归属与预言机
+
+config/
+  sweetPresale.ts          # 旧四轮与管理员控制的第五轮，不预设截止和 TGE
+  beneficiaryPoints.ts     # 受益人按日计分
+  quarterlySettlement.ts   # 季度材料生成和复核
+  presale.ts               # 原预售参数，保留兼容
+
+scripts/
+  preparePresaleBook.ts    # 历史认购制表，离线命令不发送交易
+  sweetBaseSepolia.mjs     # 独立测试演练和回执记录，仅限 84532
+
+ignition/
+  modules/                 # 历史 Ignition 部署模块
+  parameters/              # 按网络拆分的部署参数
+  deployments/             # Ignition 生成的部署状态和地址记录
+
+test/                      # Hardhat 测试
+hardhat.config.ts          # Hardhat 3 配置
+package.json               # 项目命令
+.env.example               # 环境变量示例
 ```
 
-## 常用命令
-
-```bash
-pnpm install
-pnpm build
-pnpm test
-```
-
-启动本地 Hardhat 节点：
-
-```bash
-pnpm node
-```
-
-## 网络配置
-
-配置文件里已经预留了 `sepolia` 网络。你可以用以下任一方式提供配置变量：
-
-- 用环境变量设置 `SEPOLIA_RPC_URL` 和 `SEPOLIA_PRIVATE_KEY`
-- 或使用 Hardhat keystore：
-
-```bash
-npx hardhat keystore set SEPOLIA_RPC_URL
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-## 已包含内容
-
-- `test/SugarCoin.ts`：覆盖初始铸币和交易开关限制
-- `test/Presale.ts`：覆盖轮次开启与 USDT 购买流程
-- `ignition/modules/SugarCoin.ts`：`SugarCoin` 部署模块
-- `ignition/modules/Presale.ts`：`Presale` 部署模块
-
-如果你后面要继续加合约，直接放进 `contracts/`，然后补测试到 `test/` 即可。
-
-# Testnet Contract Address
-SugarCoinModule#SugarCoin - 0x4cA87D18d2b4b79C33d3517c3E88735e719a2650
-PresaleModule#Presale - 0x2Ef4E7b1B1f4F6fe7dFaEc330da13dC2345c722f
-SugarPriceOracleModule#SugarPriceOracle - 0xdC2dc5D5B668c6f80F298489aCb7a342C16ffB6f
-SugarTokenModule#SugarCommodityToken - 0xd12ada4521c537101b883a6a52fc1e3365ef00cc
-
-# Mainnet Contract Address
-SugarPriceOracleModule#SugarPriceOracle - 0xac264F89478da43f99529C387285bc45CDB185dD
+`scripts/sweetBaseSepolia.mjs` 仅适用于测试网。`scripts/testWebRollingLocal.mjs` 需要同级 `sugarcoin-test` 工作区，在本地 Hardhat 内存链运行。历史 Ignition 记录不表示新版已部署。

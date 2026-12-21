@@ -123,9 +123,9 @@ describe("SugarPriceOracle", function () {
       expect(await sugarPriceOracle.read.sugarUsdPricePerTon()).to.equal(
         parseEther("650"),
       );
-      expect(await sugarPriceOracle.read.sugarPriceUpdatedAt()).to.be.greaterThan(
-        0n,
-      );
+      const updatedAt =
+        (await sugarPriceOracle.read.sugarPriceUpdatedAt()) as bigint;
+      expect(updatedAt > 0n).to.equal(true);
     });
 
     it("Should reject price updates from non-updaters", async function () {
