@@ -1,0 +1,40 @@
+{
+  "FifthRoundModule": {
+    "tokenName": "SugarCoin",
+    "tokenSymbol": "SUGAR",
+    "admin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "usdt": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+    "fifthRoundCap": "50000000000000000000000000n",
+    "maxEthPriceAge": "3600n",
+    "rounds": [
+      {
+        "price": "80000000000000000n",
+        "startTime": "1769058000n",
+        "endTime": "1771477200n"
+      },
+      {
+        "price": "160000000000000000n",
+        "startTime": "1771477200n",
+        "endTime": "1773979200n"
+      },
+      {
+        "price": "360000000000000000n",
+        "startTime": "1773979200n",
+        "endTime": "1778212800n"
+      },
+      {
+        "price": "720000000000000000n",
+        "startTime": "1778212800n",
+        "endTime": "1782014400n"
+      },
+      {
+        "price": "750000000000000000n",
+        "startTime": "1782014400n",
+        "endTime": "1796101200n"
+      }
+    ],
+    "vestingAddress": "0x0000000000000000000000000000000000000000"
+  }
+}

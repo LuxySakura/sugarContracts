@@ -1,0 +1,11 @@
+{
+  SugarCoinModule: {
+    // Base Sepolia SugarCoin deployment parameters.
+    tokenName: "SugarCoin",
+    tokenSymbol: "SUGAR",
+
+    // Whole-token supply. The contract applies 18 ERC20 decimals during minting.
+    // 2,000,000,000 creates 2 billion SUGAR tokens.
+    initialSupplyTokens: "2000000000n",
+  },
+}

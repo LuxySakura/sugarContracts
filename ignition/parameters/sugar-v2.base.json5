@@ -1,0 +1,55 @@
+{
+  "SugarV2Module": {
+    "tokenName": "SugarCoin",
+    "tokenSymbol": "SUGAR",
+    "admin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "legacyToken": "0x17E0a4B5a62C0fF8FeF8F09c4D0F18574C7AD22D",
+    "usdt": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+    "legacySnapshot": {
+      "source": "0x512C748222Adc10F251655a16812199D44938a2a",
+      "chainId": "8453n",
+      "blockNumber": "52891603n",
+      "soldByRound": [
+        "37827503384125000000n",
+        "0n",
+        "0n",
+        "0n"
+      ]
+    },
+    "legacySupplyAtSnapshot": "200000000000000000000000000n",
+    "fifthRoundCap": "50000000000000000000000000n",
+    "maxEthPriceAge": "3600n",
+    "rounds": [
+      {
+        "price": "80000000000000000n",
+        "startTime": "1769058000n",
+        "endTime": "1771477200n"
+      },
+      {
+        "price": "160000000000000000n",
+        "startTime": "1771477200n",
+        "endTime": "1773979200n"
+      },
+      {
+        "price": "360000000000000000n",
+        "startTime": "1773979200n",
+        "endTime": "1778212800n"
+      },
+      {
+        "price": "720000000000000000n",
+        "startTime": "1778212800n",
+        "endTime": "1782014400n"
+      },
+      {
+        "price": "750000000000000000n",
+        "startTime": "1782014400n",
+        "endTime": "1800680400n"
+      }
+    ],
+    "tgeTimestamp": "1800680400n",
+    "cliffEndTimestamp": "1816315200n",
+    "vestingEndTimestamp": "1879473600n"
+  }
+}

@@ -1,7 +1,7 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
 
 const SugarPriceOracleModule = buildModule("SugarPriceOracleModule", (m) => {
-  const defaultAdmin = m.getAccount(0);
+  const defaultAdmin = m.getParameter("defaultAdmin", m.getAccount(0));
   const updaterAddress = m.getParameter(
     "updaterAddress",
     "0x0000000000000000000000000000000000000001",

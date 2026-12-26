@@ -1,0 +1,19 @@
+{
+  PresaleV2Module: {
+    // Current PRIVATE_KEY_ADMIN account and SUGAR token administrator.
+    // Independent deployment: the old owner and old contract are never called.
+    admin: "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    saleToken: "0x17e0a4b5a62c0ff8fef8f09c4d0f18574c7ad22d",
+    usdt: "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+    usdc: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    priceFeed: "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+    // Fixed-block archival snapshot. Per-buyer records are registered and sealed separately.
+    legacySnapshot: {
+      source: "0x512c748222adc10f251655a16812199d44938a2a",
+      chainId: "8453n",
+      blockNumber: "52891603n",
+      soldByRound: ["37827503384125000000n", "0n", "0n", "0n"],
+    },
+    maxEthPriceAge: "3600n",
+  },
+}

@@ -1,0 +1,10 @@
+{
+  // Release dates omitted: deploy pending, issue receipts, and let the owner set dates once later.
+  // tgeTimestamp is the fixed sale cutoff, not an enabled release schedule.
+  "PresaleReceiptVestingModule": {
+    "token": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+    "admin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "tgeTimestamp": "1796101200n",
+    "fifthRoundCap": "50000000000000000000000000n"
+  }
+}

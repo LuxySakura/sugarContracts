@@ -1,155 +1,194 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.27;
 
-import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
-import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import { SafeERC20 } from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-import { ReentrancyGuard } from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
+import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-contract SugarVesting is AccessControl, ReentrancyGuard {
+contract SugarVesting is AccessControl, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     error ZeroAddress();
     error InvalidSchedule();
-    error LengthMismatch();
-    error AllocationBelowClaimed();
+    error InvalidMerkleRoot();
+    error InvalidProof();
     error NothingToClaim();
     error InsufficientExcess();
+    error AllocationBelowClaimed();
 
-    bytes32 public constant ALLOCATOR_ROLE = keccak256("ALLOCATOR_ROLE");
+    bytes32 public constant ROOT_MANAGER_ROLE = keccak256("ROOT_MANAGER_ROLE");
+    bytes32 public constant PAUSER_ROLE = keccak256("PAUSER_ROLE");
+    uint256 public constant BPS_DENOMINATOR = 10_000;
 
-    struct Allocation {
-        uint256 totalAllocated;
-        uint256 totalClaimed;
-    }
-
-    IERC20 public immutable sugarShare;
-    uint64 public immutable startTimestamp;
+    IERC20 public immutable vestingToken;
+    uint64 public immutable tgeTimestamp;
     uint64 public immutable cliffDuration;
     uint64 public immutable vestingDuration;
     uint64 public immutable cliffEndTimestamp;
     uint64 public immutable vestingEndTimestamp;
+    uint256 public immutable tgeUnlockBps;
 
-    uint256 public totalAllocated;
+    bytes32 public merkleRoot;
+    uint256 public totalVestingAllocation;
     uint256 public totalClaimed;
 
-    mapping(address => Allocation) public allocations;
+    mapping(address => uint256) public claimedAmounts;
 
-    event AllocationUpdated(address indexed beneficiary, uint256 previousAmount, uint256 newAmount);
+    event MerkleRootUpdated(bytes32 indexed previousRoot, bytes32 indexed newRoot);
+    event TotalVestingAllocationUpdated(uint256 previousAmount, uint256 newAmount);
     event TokensClaimed(address indexed beneficiary, uint256 amount);
     event ExcessWithdrawn(address indexed to, uint256 amount);
 
     constructor(
-        address sugarShare_,
+        address token,
         address admin,
-        uint64 startTimestamp_,
+        bytes32 merkleRoot_,
+        uint256 totalVestingAllocation_,
+        uint64 tgeTimestamp_,
         uint64 cliffDuration_,
-        uint64 vestingDuration_
+        uint64 vestingDuration_,
+        uint256 tgeUnlockBps_
     ) {
-        if (sugarShare_ == address(0) || admin == address(0)) revert ZeroAddress();
-        if (vestingDuration_ == 0) revert InvalidSchedule();
+        if (token == address(0) || admin == address(0)) revert ZeroAddress();
+        if (merkleRoot_ == bytes32(0)) revert InvalidMerkleRoot();
+        if (vestingDuration_ == 0 || tgeUnlockBps_ > BPS_DENOMINATOR) revert InvalidSchedule();
 
-        sugarShare = IERC20(sugarShare_);
-        startTimestamp = startTimestamp_;
+        vestingToken = IERC20(token);
+        merkleRoot = merkleRoot_;
+        totalVestingAllocation = totalVestingAllocation_;
+        tgeTimestamp = tgeTimestamp_;
         cliffDuration = cliffDuration_;
         vestingDuration = vestingDuration_;
-        cliffEndTimestamp = startTimestamp_ + cliffDuration_;
-        vestingEndTimestamp = startTimestamp_ + cliffDuration_ + vestingDuration_;
+        cliffEndTimestamp = tgeTimestamp_ + cliffDuration_;
+        vestingEndTimestamp = tgeTimestamp_ + cliffDuration_ + vestingDuration_;
+        tgeUnlockBps = tgeUnlockBps_;
 
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
-        _grantRole(ALLOCATOR_ROLE, admin);
+        _grantRole(ROOT_MANAGER_ROLE, admin);
+        _grantRole(PAUSER_ROLE, admin);
     }
 
-    function setAllocation(address beneficiary, uint256 totalAmount) external onlyRole(ALLOCATOR_ROLE) {
-        _setAllocation(beneficiary, totalAmount);
+    function claim(
+        uint256 totalAllocated,
+        bytes32[] calldata proof
+    ) external whenNotPaused nonReentrant returns (uint256 claimedAmount) {
+        if (!verifyProof(msg.sender, totalAllocated, proof)) revert InvalidProof();
+
+        uint256 vested = vestedAmountAt(totalAllocated, uint64(block.timestamp));
+        uint256 alreadyClaimed = claimedAmounts[msg.sender];
+        if (vested < alreadyClaimed) revert AllocationBelowClaimed();
+
+        claimedAmount = vested - alreadyClaimed;
+        if (claimedAmount == 0) revert NothingToClaim();
+
+        claimedAmounts[msg.sender] = alreadyClaimed + claimedAmount;
+        totalClaimed += claimedAmount;
+
+        vestingToken.safeTransfer(msg.sender, claimedAmount);
+        emit TokensClaimed(msg.sender, claimedAmount);
     }
 
-    function setAllocations(
-        address[] calldata beneficiaries,
-        uint256[] calldata totalAmounts
-    ) external onlyRole(ALLOCATOR_ROLE) {
-        uint256 length = beneficiaries.length;
-        if (length != totalAmounts.length) revert LengthMismatch();
+    function setMerkleRoot(bytes32 newRoot) external onlyRole(ROOT_MANAGER_ROLE) {
+        if (newRoot == bytes32(0)) revert InvalidMerkleRoot();
 
-        for (uint256 i = 0; i < length; ++i) {
-            _setAllocation(beneficiaries[i], totalAmounts[i]);
-        }
+        bytes32 previousRoot = merkleRoot;
+        merkleRoot = newRoot;
+
+        emit MerkleRootUpdated(previousRoot, newRoot);
     }
 
-    function claim() external returns (uint256 claimedAmount) {
-        claimedAmount = _claim(msg.sender);
+    function setTotalVestingAllocation(uint256 newTotalVestingAllocation) external onlyRole(ROOT_MANAGER_ROLE) {
+        if (newTotalVestingAllocation < totalClaimed) revert AllocationBelowClaimed();
+
+        uint256 previousAmount = totalVestingAllocation;
+        totalVestingAllocation = newTotalVestingAllocation;
+
+        emit TotalVestingAllocationUpdated(previousAmount, newTotalVestingAllocation);
     }
 
-    function claimFor(address beneficiary) external returns (uint256 claimedAmount) {
-        claimedAmount = _claim(beneficiary);
+    function pause() external onlyRole(PAUSER_ROLE) {
+        _pause();
     }
 
-    function vestedAmount(address beneficiary) public view returns (uint256) {
-        return vestedAmountAt(beneficiary, uint64(block.timestamp));
+    function unpause() external onlyRole(PAUSER_ROLE) {
+        _unpause();
     }
 
-    function vestedAmountAt(address beneficiary, uint64 timestamp) public view returns (uint256) {
-        Allocation memory allocation = allocations[beneficiary];
+    function vestedAmount(uint256 totalAllocated) external view returns (uint256) {
+        return vestedAmountAt(totalAllocated, uint64(block.timestamp));
+    }
 
-        if (timestamp < cliffEndTimestamp) {
+    function vestedAmountAt(uint256 totalAllocated, uint64 timestamp) public view returns (uint256) {
+        if (timestamp < tgeTimestamp) {
             return 0;
         }
 
-        if (timestamp >= vestingEndTimestamp) {
-            return allocation.totalAllocated;
+        uint256 tgeAmount = (totalAllocated * tgeUnlockBps) / BPS_DENOMINATOR;
+        if (timestamp < cliffEndTimestamp) {
+            return tgeAmount;
         }
 
+        if (timestamp >= vestingEndTimestamp) {
+            return totalAllocated;
+        }
+
+        uint256 remainingAmount = totalAllocated - tgeAmount;
         uint256 elapsed = timestamp - cliffEndTimestamp;
-        return (allocation.totalAllocated * elapsed) / vestingDuration;
+        return tgeAmount + ((remainingAmount * elapsed) / vestingDuration);
     }
 
-    function releasableAmount(address beneficiary) public view returns (uint256) {
-        Allocation memory allocation = allocations[beneficiary];
-        return vestedAmount(beneficiary) - allocation.totalClaimed;
+    function releasableAmount(
+        address beneficiary,
+        uint256 totalAllocated,
+        bytes32[] calldata proof
+    ) external view returns (uint256) {
+        if (!verifyProof(beneficiary, totalAllocated, proof)) revert InvalidProof();
+
+        uint256 vested = vestedAmountAt(totalAllocated, uint64(block.timestamp));
+        uint256 alreadyClaimed = claimedAmounts[beneficiary];
+        if (vested < alreadyClaimed) revert AllocationBelowClaimed();
+
+        return vested - alreadyClaimed;
+    }
+
+    function verifyProof(
+        address beneficiary,
+        uint256 totalAllocated,
+        bytes32[] calldata proof
+    ) public view returns (bool) {
+        return MerkleProof.verifyCalldata(proof, merkleRoot, leafHash(beneficiary, totalAllocated));
+    }
+
+    function leafHash(address beneficiary, uint256 totalAllocated) public pure returns (bytes32) {
+        return keccak256(bytes.concat(keccak256(abi.encode(beneficiary, totalAllocated))));
     }
 
     function outstandingObligation() public view returns (uint256) {
-        return totalAllocated - totalClaimed;
+        return totalVestingAllocation - totalClaimed;
+    }
+
+    function excessBalance() public view returns (uint256) {
+        uint256 balance = vestingToken.balanceOf(address(this));
+        uint256 obligation = outstandingObligation();
+        if (balance <= obligation) {
+            return 0;
+        }
+
+        return balance - obligation;
     }
 
     function withdrawExcess(address to, uint256 amount) external onlyRole(DEFAULT_ADMIN_ROLE) {
         if (to == address(0)) revert ZeroAddress();
+        if (amount > excessBalance()) revert InsufficientExcess();
 
-        uint256 excess = sugarShare.balanceOf(address(this)) - outstandingObligation();
-        if (amount > excess) revert InsufficientExcess();
-
-        sugarShare.safeTransfer(to, amount);
+        vestingToken.safeTransfer(to, amount);
         emit ExcessWithdrawn(to, amount);
     }
 
-    function supportsInterface(
-        bytes4 interfaceId
-    ) public view override(AccessControl) returns (bool) {
+    function supportsInterface(bytes4 interfaceId) public view override(AccessControl) returns (bool) {
         return super.supportsInterface(interfaceId);
-    }
-
-    function _claim(address beneficiary) internal nonReentrant returns (uint256 claimedAmount) {
-        claimedAmount = releasableAmount(beneficiary);
-        if (claimedAmount == 0) revert NothingToClaim();
-
-        Allocation storage allocation = allocations[beneficiary];
-        allocation.totalClaimed += claimedAmount;
-        totalClaimed += claimedAmount;
-
-        sugarShare.safeTransfer(beneficiary, claimedAmount);
-        emit TokensClaimed(beneficiary, claimedAmount);
-    }
-
-    function _setAllocation(address beneficiary, uint256 totalAmount) internal {
-        if (beneficiary == address(0)) revert ZeroAddress();
-
-        Allocation storage allocation = allocations[beneficiary];
-        uint256 previousAmount = allocation.totalAllocated;
-        if (totalAmount < allocation.totalClaimed) revert AllocationBelowClaimed();
-
-        totalAllocated = totalAllocated + totalAmount - previousAmount;
-        allocation.totalAllocated = totalAmount;
-
-        emit AllocationUpdated(beneficiary, previousAmount, totalAmount);
     }
 }

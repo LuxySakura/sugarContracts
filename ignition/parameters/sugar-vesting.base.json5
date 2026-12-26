@@ -1,0 +1,25 @@
+{
+  SugarVestingModule: {
+    // Optional. Omit to use the deployer account as admin.
+    // The admin receives DEFAULT_ADMIN_ROLE, ROOT_MANAGER_ROLE, and PAUSER_ROLE.
+    // admin: "0xYourBaseMainnetVestingAdminOrMultisigAddress",
+
+    // Token being vested, usually the deployed SugarCoin or SugarToken address.
+    token: "0xYourBaseMainnetVestingTokenAddress",
+
+    // bytes32 Merkle root generated from (beneficiary, totalAllocated) leaves.
+    merkleRoot:
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+
+    // Token base units, e.g. 1000 tokens with 18 decimals = 1000000000000000000000n.
+    totalVestingAllocation: "0n",
+
+    // Unix timestamp and durations in seconds. vestingDuration must be > 0.
+    tgeTimestamp: "0n",
+    cliffDuration: "2592000n",
+    vestingDuration: "31536000n",
+
+    // Basis points. 1000 = 10%; maximum is 10000.
+    tgeUnlockBps: "1000n",
+  },
+}

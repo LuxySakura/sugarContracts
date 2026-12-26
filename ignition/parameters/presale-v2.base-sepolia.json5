@@ -1,0 +1,17 @@
+{
+  PresaleV2Module: {
+    saleToken: "0x2b9747c776627423c406322fcba8ea648ff2efb2",
+    // Replace with your deployed 6-decimal test stablecoins (not mainnet addresses).
+    usdt: "0x0000000000000000000000000000000000000000",
+    usdc: "0x0000000000000000000000000000000000000000",
+    priceFeed: "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+    // Empty history template. For a migration, use the exporter output from this chain.
+    legacySnapshot: {
+      source: "0x0000000000000000000000000000000000000000",
+      chainId: "0n", blockNumber: "0n", soldByRound: ["0n", "0n", "0n", "0n"],
+    },
+    maxEthPriceAge: "3600n",
+    // The module uses the production New York schedule by default.
+    // Override rounds + all three vesting timestamps together for a short rehearsal.
+  },
+}

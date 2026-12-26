@@ -9,7 +9,7 @@
     // Fill this with the official USDT token address on Base mainnet.
     usdtAddress: "0xYourBaseUsdtAddress",
 
-    // Example: 1000 SUGAR = 1 ton.
-    tokensPerTon: "1000n",
+    // IC45 oracle price is already quoted per ton, so 1 SGRT = 1 ton.
+    tokensPerTon: "1n",
   },
 }

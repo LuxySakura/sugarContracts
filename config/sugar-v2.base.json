@@ -1,0 +1,20 @@
+{
+  "tokenName": "SugarCoin",
+  "tokenSymbol": "SUGAR",
+  "fifthRoundTokens": "50000000",
+  "fifthStartNewYork": "2026-06-21",
+  "fifthEndNewYork": "2027-01-23",
+  "admin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+  "legacyToken": "0x17E0a4B5a62C0fF8FeF8F09c4D0F18574C7AD22D",
+  "legacySupplyAtSnapshot": "200000000000000000000000000",
+  "usdt": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+  "usdc": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "priceFeed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+  "maxEthPriceAge": 3600,
+  "legacySnapshot": {
+    "source": "0x512C748222Adc10F251655a16812199D44938a2a",
+    "chainId": "8453n",
+    "blockNumber": "52891603n",
+    "soldByRound": ["37827503384125000000n", "0n", "0n", "0n"]
+  }
+}

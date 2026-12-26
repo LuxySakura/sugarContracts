@@ -25,8 +25,14 @@ const webStages = {
   webLaunch: ["sweet-program","webLaunch"],
   webOpen: ["sweet-program","webOpen"],
 };
+const swapStages = {
+  swapSetup: ["sweet-swap","setup"],
+  swapSmoke: ["sweet-swap","smoke"],
+};
+const swap = Object.hasOwn(swapStages,requested[0]);
 const web = Object.hasOwn(webStages,requested[0]);
-const file = web ? "docs/reports/sweet-web-minutes-84532.json" : "docs/reports/sweet-base-sepolia-20261212.json";
+const file = swap ? "docs/reports/sweet-swap-v2-84532.json" :
+  web ? "docs/reports/sweet-web-minutes-84532.json" : "docs/reports/sweet-base-sepolia-20261212.json";
 const stringify = v => JSON.stringify(v, (_, x) => typeof x === "bigint" ? x.toString() : x, 2) + "\n";
 const env = path => dotenv.parse(readFileSync(path));
 function signer(key) {
@@ -56,11 +62,11 @@ function testSigners() {
 }
 let active;
 async function main() {
-  const plan = web ? webStages : stages;
+  const plan = swap ? swapStages : web ? webStages : stages;
   assert(requested.length && requested.every(s => Object.hasOwn(plan,s)), "Select stages for one deployment");
   const readOnly = requested.every(s => s === "website" || s === "verify" || s === "webCheck");
   const prior = existsSync(file) ? JSON.parse(readFileSync(file,"utf8")) : null;
-  assert(prior || requested[0] === (web ? "webSetup" : "setup"),"Missing deployment journal");
+  assert(prior || requested[0] === (swap ? "swapSetup" : web ? "webSetup" : "setup"),"Missing deployment journal");
   const {accounts,roles,wallets,url} = readOnly
     ? {accounts:null,roles:prior.roles,wallets:prior.wallets,url:"https://sepolia.base.org"}
     : testSigners();
@@ -101,7 +107,7 @@ async function main() {
   }
   // Before broadcasting, persist the signed transaction ID. Never send a
   // replacement automatically when a provider drops the response.
-  async function transact(label, to, data, role) {
+  async function transact(label, to, data, role, value = 0n) {
     assert(!readOnly,"Read-only stage");
     active = label;
     if (tx[label]) {
@@ -110,15 +116,15 @@ async function main() {
     }
     const account = accounts[role], from = roles[role];
     const [chain,estimated,nonce,price] = await Promise.all([client.getChainId(),
-      client.estimateGas({account:from,to,data}),client.getTransactionCount({address:from,blockTag:"pending"}),
+      client.estimateGas({account:from,to,data,value}),client.getTransactionCount({address:from,blockTag:"pending"}),
       client.getGasPrice()]);
     assert.equal(chain,84532);
     const gas = estimated * 13n / 10n + 18000n;
     assert(gas < 16000000n && price <= 100000000n, "Review test gas estimate");
     const raw = await account.signTransaction({chainId:84532, type:"eip1559", nonce, to, data, gas,
-      maxFeePerGas:price*2n+1000000n,maxPriorityFeePerGas:1000000n,value:0n});
+      maxFeePerGas:price*2n+1000000n,maxPriorityFeePerGas:1000000n,value});
     const hash = keccak256(raw);
-    tx[label] = {hash,role,to,nonce,status:"pending"};
+    tx[label] = {hash,role,to,nonce,status:"pending",...(value ? {value} : {})};
     save();
     assert.equal(await client.sendRawTransaction({serializedTransaction:raw}),hash);
     return receipt(label);
@@ -142,9 +148,9 @@ async function main() {
     assert(r.contractAddress && await client.getCode({address:r.contractAddress}), "No bytecode for "+alias);
     return bind(alias,name,r.contractAddress);
   }
-  async function send(label,alias,functionName,args=[],role="admin") {
+  async function send(label,alias,functionName,args=[],role="admin",value=0n) {
     const {address,abi} = contract(alias);
-    return transact(label,address,encodeFunctionData({abi,functionName,args}),role);
+    return transact(label,address,encodeFunctionData({abi,functionName,args}),role,value);
   }
   const read = (alias,functionName,args=[],blockNumber) => client.readContract({...contract(alias),functionName,args,blockNumber});
   async function reject(label,alias,functionName,args=[],role="admin",blockNumber) {

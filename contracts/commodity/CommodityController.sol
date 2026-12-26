@@ -9,13 +9,11 @@ import {CommoditySupplyPool} from "./CommoditySupplyPool.sol";
 
 /// @notice One transferable series per immutable set of obligations. Prices can
 /// change for new sales, but quantity, terms, place and deadlines cannot be reset.
-contract CommodityController is AccessControl, ReentrancyGuard {
+abstract contract CommodityFulfillment is AccessControl, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
-    bytes32 public constant PRICE_ROLE = keccak256("PRICE_ROLE");
     bytes32 public constant GRANT_ROLE = keccak256("GRANT_ROLE");
     bytes32 public constant OPERATIONS_ROLE = keccak256("OPERATIONS_ROLE");
-    uint64 public constant QUOTE_DURATION = 90 days;
 
     CommoditySupplyPool public immutable pool;
     SugarGoodsToken public immutable goods;
@@ -24,17 +22,6 @@ contract CommodityController is AccessControl, ReentrancyGuard {
     bytes32 public immutable terms; // Versioned terms, including issuer and delivery obligor.
     uint256 public immutable saleStep;
     uint64 public immutable reviewWindow;
-
-    struct Quote {
-        uint256 version;
-        uint64 publishedAt;
-        uint64 expires;
-        uint64 sourceTime;
-        uint64 sourceExpiry;
-        uint128 unitPrice;
-        uint128 unitFees;
-        bytes32 source; // Market/contract month, quality, FX and tax/freight calculation.
-    }
 
     enum Status { None, Requested, Approved, Settled, Cancelled }
     enum Action { Delivery, Refund, Extension, Cancellation }
@@ -62,16 +49,12 @@ contract CommodityController is AccessControl, ReentrancyGuard {
         bytes32 evidence;
     }
 
-    Quote public quote;
     uint256 public lastOrder;
     uint256 public lastProposal;
     mapping(uint256 => Order) private _orders;
     mapping(uint256 => Proposal) private _proposals;
     mapping(address => mapping(bytes32 => bool)) public usedApplication;
 
-    event QuotePublished(uint256 indexed version, address indexed publisher, Quote data);
-    event Purchased(address indexed buyer, uint256 indexed quoteVersion, uint256 indexed supplyVersion,
-        uint256 units, uint256 paid, bytes32 terms);
     event Granted(address indexed buyer, bytes32 indexed referenceId, uint256 supplyVersion, uint256 units);
     event PickupRequested(uint256 indexed id, address indexed buyer, bytes32 indexed application,
         uint256 units, uint64 reviewDue, uint64 due);
@@ -99,42 +82,11 @@ contract CommodityController is AccessControl, ReentrancyGuard {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
     }
 
-    function publishQuote(uint64 sourceTime, uint64 sourceExpiry, uint128 price, uint128 fees, bytes32 source)
-        external onlyRole(PRICE_ROLE) nonReentrant
-    {
-        require(price > 0 && source != 0 && sourceTime > 0 && sourceTime <= block.timestamp
-            && sourceTime >= quote.sourceTime && sourceExpiry > block.timestamp
-            && sourceExpiry <= sourceTime + QUOTE_DURATION, "Invalid quote");
-        // Corrections may shorten the validity of a reading but cannot refresh it.
-        require(sourceTime != quote.sourceTime || sourceExpiry <= quote.sourceExpiry, "Source expiry extended");
-        uint64 now_ = uint64(block.timestamp);
-        quote = Quote(quote.version + 1, now_, now_ + QUOTE_DURATION, sourceTime, sourceExpiry, price, fees, source);
-        emit QuotePublished(quote.version, msg.sender, quote);
-    }
-
     /// @notice Remaining physical allowance in sale steps, independent of pricing.
     function capacityUnits() public view returns (uint256) {
         uint256 kg = pool.kilogramsPerUnit(address(this));
         if (kg == 0 || pool.suspended(address(this))) return 0;
         return pool.availableKg() / kg / saleStep * saleStep;
-    }
-
-    function availableUnits() external view returns (uint256) {
-        return _quoteActive() ? capacityUnits() : 0;
-    }
-
-    function _quoteActive() private view returns (bool) {
-        return quote.version != 0 && block.timestamp < quote.expires && block.timestamp < quote.sourceExpiry;
-    }
-
-    function buy(uint256 units, uint256 quoteVersion, uint256 supplyVersion, uint256 maxCost) external nonReentrant {
-        require(quote.version == quoteVersion && _quoteActive(), "Stale quote");
-        uint256 cost = units * (uint256(quote.unitPrice) + quote.unitFees);
-        require(cost <= maxCost, "Cost exceeds limit");
-        _reserve(units, supplyVersion, 0);
-        _pay(msg.sender, treasury, cost);
-        goods.issue(msg.sender, units);
-        emit Purchased(msg.sender, quoteVersion, supplyVersion, units, cost, terms);
     }
 
     function grantGoods(address buyer, uint256 units, uint256 supplyVersion, bytes32 referenceId)
@@ -146,17 +98,17 @@ contract CommodityController is AccessControl, ReentrancyGuard {
         emit Granted(buyer, referenceId, supplyVersion, units);
     }
 
-    function _reserve(uint256 units, uint256 supplyVersion, bytes32 gift) private {
+    function _reserve(uint256 units, uint256 supplyVersion, bytes32 gift) internal {
         require(units > 0 && units % saleStep == 0, "Invalid step");
         pool.reserve(units, supplyVersion, gift);
     }
 
-    function _pay(address from, address to, uint256 amount) private {
-        uint256 beforeSender = payment.balanceOf(from);
-        uint256 beforeRecipient = payment.balanceOf(to);
-        payment.safeTransferFrom(from, to, amount);
-        require(payment.balanceOf(to) == beforeRecipient + amount
-            && payment.balanceOf(from) + amount == beforeSender, "Inexact payment");
+    function _pay(IERC20 asset, address from, address to, uint256 amount) internal {
+        uint256 beforeSender = asset.balanceOf(from);
+        uint256 beforeRecipient = asset.balanceOf(to);
+        asset.safeTransferFrom(from, to, amount);
+        require(asset.balanceOf(to) == beforeRecipient + amount
+            && asset.balanceOf(from) + amount == beforeSender, "Inexact payment");
     }
 
     function order(uint256 id) external view returns (Order memory) { return _orders[id]; }
@@ -259,7 +211,7 @@ contract CommodityController is AccessControl, ReentrancyGuard {
             if (delivery) o.delivered += p.units;
             else o.refunded += p.units;
             if (_remaining(o) == 0) o.status = Status.Settled;
-            if (!delivery) _pay(treasury, o.buyer, p.refund);
+            if (!delivery) _pay(payment, treasury, o.buyer, p.refund);
             pool.settle(p.units, p.evidence, delivery);
             goods.retire(p.units);
         }
@@ -288,5 +240,63 @@ contract CommodityController is AccessControl, ReentrancyGuard {
 
     function _remaining(Order storage o) private view returns (uint256) {
         return o.units - o.delivered - o.refunded;
+    }
+}
+
+/// @notice Original fixed-asset controller for the existing deployment and its tests.
+contract CommodityController is CommodityFulfillment {
+    bytes32 public constant PRICE_ROLE = keccak256("PRICE_ROLE");
+    uint64 public constant QUOTE_DURATION = 90 days;
+
+    struct Quote {
+        uint256 version;
+        uint64 publishedAt;
+        uint64 expires;
+        uint64 sourceTime;
+        uint64 sourceExpiry;
+        uint128 unitPrice;
+        uint128 unitFees;
+        bytes32 source; // Market/contract month, quality, FX and tax/freight calculation.
+    }
+
+    Quote public quote;
+
+    event QuotePublished(uint256 indexed version, address indexed publisher, Quote data);
+    event Purchased(address indexed buyer, uint256 indexed quoteVersion, uint256 indexed supplyVersion,
+        uint256 units, uint256 paid, bytes32 terms);
+
+    constructor(address admin, CommoditySupplyPool pool_, SugarGoodsToken goods_, IERC20 payment_,
+        address treasury_, bytes32 terms_, uint256 saleStep_, uint64 reviewWindow_)
+        CommodityFulfillment(admin, pool_, goods_, payment_, treasury_, terms_, saleStep_, reviewWindow_) {}
+
+    function publishQuote(uint64 sourceTime, uint64 sourceExpiry, uint128 price, uint128 fees, bytes32 source)
+        external onlyRole(PRICE_ROLE) nonReentrant
+    {
+        require(price > 0 && source != 0 && sourceTime > 0 && sourceTime <= block.timestamp
+            && sourceTime >= quote.sourceTime && sourceExpiry > block.timestamp
+            && sourceExpiry <= sourceTime + QUOTE_DURATION, "Invalid quote");
+        // Corrections may shorten the validity of a reading but cannot refresh it.
+        require(sourceTime != quote.sourceTime || sourceExpiry <= quote.sourceExpiry, "Source expiry extended");
+        uint64 now_ = uint64(block.timestamp);
+        quote = Quote(quote.version + 1, now_, now_ + QUOTE_DURATION, sourceTime, sourceExpiry, price, fees, source);
+        emit QuotePublished(quote.version, msg.sender, quote);
+    }
+
+    function availableUnits() external view returns (uint256) {
+        return _quoteActive() ? capacityUnits() : 0;
+    }
+
+    function _quoteActive() private view returns (bool) {
+        return quote.version != 0 && block.timestamp < quote.expires && block.timestamp < quote.sourceExpiry;
+    }
+
+    function buy(uint256 units, uint256 quoteVersion, uint256 supplyVersion, uint256 maxCost) external nonReentrant {
+        require(quote.version == quoteVersion && _quoteActive(), "Stale quote");
+        uint256 cost = units * (uint256(quote.unitPrice) + quote.unitFees);
+        require(cost <= maxCost, "Cost exceeds limit");
+        _reserve(units, supplyVersion, 0);
+        _pay(payment, msg.sender, treasury, cost);
+        goods.issue(msg.sender, units);
+        emit Purchased(msg.sender, quoteVersion, supplyVersion, units, cost, terms);
     }
 }
