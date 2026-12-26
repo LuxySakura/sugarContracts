@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-21",
+  "profile": "production",
+  "compiler": "solc 0.8.27",
+  "typescript": "passed",
+  "fullSuite": {"passed": 116, "existingSkippedGroups": 2},
+  "fifthRoundAndCoreTests": 41,
+  "commands": [
+    "node node_modules/typescript/bin/tsc --noEmit",
+    "node node_modules/hardhat/dist/src/cli.js test --build-profile production"
+  ],
+  "coverage": [
+    "Independent token + fifth-round deployment without historical snapshot or escrow",
+    "Supply = 200m + fifth cap, including non-default 75m cap and 275m total supply",
+    "One-time escrow binding, matching token and TGE, reciprocal source checks",
+    "ETH/USDT/USDC payment, atomic allocation accounting and inventory limits",
+    "New York calendar dates, DST, inclusive start and exclusive end",
+    "Pause, allowance, oracle freshness and payment rollback"
+  ],
+  "mainnetTransactionsSent": 0
+}

@@ -1,0 +1,17 @@
+{
+  "chainId": 84532,
+  "from": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "hash": "0xc72ffe2f97c534951159befa367fa7f921ffd0033e2736ecae358c430119c6d6",
+  "address": "0xAFFb7CE0659E0AA21459092c650CB391220FEa1e",
+  "nonce": 268,
+  "dataHash": "0x4d478a34f36d2ce794201a2fa84a3847fd4a9575770aad57a0d3b934cb200087",
+  "status": "success",
+  "compiler": "0.8.27+commit.40a35a09.Emscripten.clang",
+  "block": "65914704",
+  "blockHash": "0xb9797a2e3087e9dae0b7f86ef2526658146188dfe47fb583d6cce8dbc6fc1d86",
+  "feeEth": "0.000007441338",
+  "confirmations": "5",
+  "asset": "0x56e7990A923bDf76319C1Af4f65eBF9C098112A8",
+  "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "finance": "0x8A631f184b529f5E575450FE3c5371E8E4513850"
+}

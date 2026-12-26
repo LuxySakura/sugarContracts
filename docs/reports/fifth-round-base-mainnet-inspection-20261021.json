@@ -1,0 +1,22 @@
+{
+  "chainId": 8453,
+  "blockNumber": "52904189",
+  "token": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+  "presale": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27",
+  "owner": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+  "totalSupply": "250000000000000000000000000",
+  "fifthRound": [
+    "750000000000000000",
+    "0",
+    "50000000000000000000000000",
+    false
+  ],
+  "window": [
+    "1782014400",
+    "1796101200"
+  ],
+  "vesting": "0x0000000000000000000000000000000000000000",
+  "isOpen": false,
+  "inventory": "50000000000000000000000000",
+  "tradingEnabled": false
+}

@@ -1,0 +1,770 @@
+{
+  "runId": "presale-v2-independent-base-sepolia-20261021-v1",
+  "chainId": 84532,
+  "status": "passed",
+  "transactions": {
+    "fund_buyer_A": {
+      "hash": "0x0f75e159cad50b75d5af40e208809baeeee7e975a52064b75902884b6da2d7bc",
+      "status": "success",
+      "blockNumber": "48403563",
+      "gasUsed": "21000",
+      "effectiveGasPrice": "6000000"
+    },
+    "mint_usdc_A": {
+      "hash": "0xd0397f4170e6d9ecf0b6afed4aa0115c17d3fd5964971b7f9d07fd7f40330e88",
+      "status": "success",
+      "blockNumber": "48403566",
+      "gasUsed": "68379",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_legacy_A": {
+      "hash": "0x083b6888ee96475790b9eae408afdf473565723b4e6e87e5de69b898e31ac4fa",
+      "status": "success",
+      "blockNumber": "48403569",
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000"
+    },
+    "fund_buyer_B": {
+      "hash": "0x75b397e6959dbb8e2025e8daceea5daf44a2a85801b4522834371a17ee19c424",
+      "status": "success",
+      "blockNumber": "48403572",
+      "gasUsed": "21000",
+      "effectiveGasPrice": "6000000"
+    },
+    "mint_usdc_B": {
+      "hash": "0xac7527e509b080921cdb48811877c11085d8bf826736373965af3586ee8dba89",
+      "status": "success",
+      "blockNumber": "48403575",
+      "gasUsed": "51279",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_legacy_B": {
+      "hash": "0xe6e8de4fcdf2ee84f6df19285e3cfcea2a977fa60714717416e50e9da205e393",
+      "status": "success",
+      "blockNumber": "48403578",
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000"
+    },
+    "fund_buyer_C": {
+      "hash": "0x91335e3987dcb39dd4de32fc323afccf17dd7aaf20cafa06427c8f0f0f917136",
+      "status": "success",
+      "blockNumber": "48403581",
+      "gasUsed": "21000",
+      "effectiveGasPrice": "6000000"
+    },
+    "mint_usdc_C": {
+      "hash": "0x888ccbe09bae5a83cf469a8b12b0c396da34bb28add12f478667df8ec7dc9620",
+      "status": "success",
+      "blockNumber": "48403584",
+      "gasUsed": "51279",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_legacy_C": {
+      "hash": "0x0b1b16ddbdd9fd7171d40405b3f27a725951fa0c76423f250a6a3667ea242974",
+      "status": "success",
+      "blockNumber": "48403587",
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000"
+    },
+    "fund_legacy_inventory": {
+      "hash": "0xc75a1371de1f568f9ed0b713085798e503f7737271bef913c8b773c34fe51c88",
+      "status": "success",
+      "blockNumber": "48403590",
+      "gasUsed": "58408",
+      "effectiveGasPrice": "6000000"
+    },
+    "authorize_legacy": {
+      "hash": "0xf186f85e3fb81e7e0ad8fb3a8f14ae634d289c36778143680ccc9d0e1b303343",
+      "status": "success",
+      "blockNumber": "48403593",
+      "gasUsed": "51500",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_start_1": {
+      "hash": "0xbdb19aa4bb1ca793bec91352c50cc4fcbd5c5ca9b17a948ee3740d74884e42e0",
+      "status": "success",
+      "blockNumber": "48403596",
+      "gasUsed": "72049",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_buy_1": {
+      "hash": "0xf87941e1a667de6a644b38fd361160d61efd48af30a52cea6636bbd174361b3f",
+      "status": "success",
+      "blockNumber": "48403599",
+      "gasUsed": "185430",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_start_2": {
+      "hash": "0x75558c7c08e07974c179526b0aa45b117e93316c1d22a0891da6cb2a9f10c471",
+      "status": "success",
+      "blockNumber": "48403602",
+      "gasUsed": "75541",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_buy_2": {
+      "hash": "0xbdf2e9b28dfbf74c3887787bd71698308b18e0a3d2ea9376f5ce229a64cbc374",
+      "status": "success",
+      "blockNumber": "48403605",
+      "gasUsed": "151218",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_start_3": {
+      "hash": "0x7d5d7c555777d7c760f372a6207c78236d86af4c1deb96f93b3b4388033fcd77",
+      "status": "success",
+      "blockNumber": "48403608",
+      "gasUsed": "75541",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_buy_3": {
+      "hash": "0x7bd2203e0f75f5204e3ba425d6f7f6fd12fff574e6e954d1e8c7014e2f699d06",
+      "status": "success",
+      "blockNumber": "48403611",
+      "gasUsed": "151230",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_start_4": {
+      "hash": "0x8f108c013dca5a32902bd11a847aceac8cce4c7c4eaaf339ce8170bf34acfefd",
+      "status": "success",
+      "blockNumber": "48403614",
+      "gasUsed": "75541",
+      "effectiveGasPrice": "6000000"
+    },
+    "legacy_buy_4": {
+      "hash": "0xcd2321e581c9dc27b829745582b6a27cf9eb0222dcb5a51b277ae3665a00dc40",
+      "status": "success",
+      "blockNumber": "48403617",
+      "gasUsed": "117042",
+      "effectiveGasPrice": "6000000"
+    },
+    "surrender_legacy_ownership": {
+      "hash": "0xf4b8060cda2335b2ff7a4e4868db4d724b735f1be5605c73dc713be1004740d3",
+      "status": "success",
+      "blockNumber": "48403623",
+      "gasUsed": "28420",
+      "effectiveGasPrice": "6000000"
+    },
+    "post_cutoff_existing_buyer": {
+      "hash": "0x95a6dae1c3258628bc35b3842f8c4e61123d435bd70b41993ae6dfd680766b54",
+      "status": "success",
+      "blockNumber": "48403626",
+      "gasUsed": "99930",
+      "effectiveGasPrice": "6000000"
+    },
+    "mint_post_cutoff_new_buyer": {
+      "hash": "0x3c6a9b1b05c2552c18e8e7d4b866f41d8b8cecf79f0e9eddffec0abc9b05074f",
+      "status": "success",
+      "blockNumber": "48403629",
+      "gasUsed": "51279",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_post_cutoff_new_buyer": {
+      "hash": "0x0dd2615d525730e095004b45f1a52508b877507dfcd0977b3937676a637ebab3",
+      "status": "success",
+      "blockNumber": "48403632",
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000"
+    },
+    "post_cutoff_new_buyer": {
+      "hash": "0x7d60a7601f44b78625ea7f848ee701ddf7699c5fe21e3265446d2516164c608d",
+      "status": "success",
+      "blockNumber": "48403635",
+      "gasUsed": "107430",
+      "effectiveGasPrice": "6000000"
+    },
+    "authorize_unified_vesting": {
+      "hash": "0x18f7cbf3d1afd5e2f8861f43ba76bd537f798e7fb597b4f119644be662ee5215",
+      "status": "success",
+      "blockNumber": "48403670",
+      "gasUsed": "51488",
+      "effectiveGasPrice": "6000000"
+    },
+    "manage_register_0x560e881410064c672404297cad072fab493b46b6972f45f50c20479be615220d": {
+      "hash": "0x560e881410064c672404297cad072fab493b46b6972f45f50c20479be615220d",
+      "status": "success",
+      "blockNumber": "48403677",
+      "gasUsed": "149195",
+      "effectiveGasPrice": "6000000"
+    },
+    "manage_register_0x0e61a3004dca951c65cdd0d93d3a607b63cbde10302acbcd66ba0bea999b5afb": {
+      "hash": "0x0e61a3004dca951c65cdd0d93d3a607b63cbde10302acbcd66ba0bea999b5afb",
+      "status": "success",
+      "blockNumber": "48403681",
+      "gasUsed": "63624",
+      "effectiveGasPrice": "6000000"
+    },
+    "manage_seal_0x01202eaa936a2a69dd58e0a974258a8feaae908f9f2607002d26964dade18033": {
+      "hash": "0x01202eaa936a2a69dd58e0a974258a8feaae908f9f2607002d26964dade18033",
+      "status": "success",
+      "blockNumber": "48403687",
+      "gasUsed": "53259",
+      "effectiveGasPrice": "6000000"
+    },
+    "fund_fifth_round_inventory": {
+      "hash": "0xbfe6d49d9750caf3e14a828dd54e474eab0d5596596cb69273728d5b4845540c",
+      "status": "success",
+      "blockNumber": "48403692",
+      "gasUsed": "58420",
+      "effectiveGasPrice": "6000000"
+    },
+    "mint_test_usdt_B": {
+      "hash": "0x937779102de2fa211bf639323150a2b86a218ed93344223b0a516017a5f61380",
+      "status": "success",
+      "blockNumber": "48403695",
+      "gasUsed": "68391",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_fifth_usdt_B": {
+      "hash": "0x296f5a039b3acdc08bcb5332bb6f94c41decf1f35ef5ad97b47047b1b9aba516",
+      "status": "success",
+      "blockNumber": "48403698",
+      "gasUsed": "46342",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_fifth_usdc_C": {
+      "hash": "0xe054004775f62bd9788c11502d20a6a60e00237a7e67e6ec4f6fef979ce3e6c5",
+      "status": "success",
+      "blockNumber": "48403701",
+      "gasUsed": "46342",
+      "effectiveGasPrice": "6000000"
+    },
+    "enable_fifth_round": {
+      "hash": "0x93dd2979e0a3a5d2b4f192a397bc9880e46214bd3adb071435e930518c65eca8",
+      "status": "success",
+      "blockNumber": "48403704",
+      "gasUsed": "67830",
+      "effectiveGasPrice": "6000000"
+    },
+    "buy_fifth_ETH_A": {
+      "hash": "0xda8f969e48e97ae7ebaa57189a4814dfa23df446c65002a89863cca96f88ad41",
+      "status": "success",
+      "blockNumber": "48403707",
+      "gasUsed": "229350",
+      "effectiveGasPrice": "6000000"
+    },
+    "buy_fifth_USDT_B": {
+      "hash": "0x2b7ba10c76a28cbe6ec0fa2c454e333519172f2db94ed17bdf12d996f89f850f",
+      "status": "success",
+      "blockNumber": "48403710",
+      "gasUsed": "173049",
+      "effectiveGasPrice": "6000000"
+    },
+    "buy_fifth_USDC_C": {
+      "hash": "0x8faf0de9c0722b7e0addde55cd3f9b6455dea60fd2f34d731f7a7e05d222cefa",
+      "status": "success",
+      "blockNumber": "48403713",
+      "gasUsed": "177871",
+      "effectiveGasPrice": "6000000"
+    },
+    "migrate_partial_legacy_custody_A": {
+      "hash": "0xd5a5596f8fc9a8d2f1b6076c2d00a3a2c9ec6b3e92777fa814dcb2af3fa05dcb",
+      "status": "success",
+      "blockNumber": "48403718",
+      "gasUsed": "43600",
+      "effectiveGasPrice": "6000000"
+    },
+    "approve_wallet_migration_B": {
+      "hash": "0x7e2a3735db9ffe79d6b223c48347d4a562bf9ff7d6afaa15ab74a6806b7f2e5a",
+      "status": "success",
+      "blockNumber": "48403721",
+      "gasUsed": "46396",
+      "effectiveGasPrice": "6000000"
+    },
+    "migrate_legacy_wallet_B": {
+      "hash": "0x64bf8239322578b25a2b3aff2d6be960bbdc6ae0404fcb78fb88335f97ea963f",
+      "status": "success",
+      "blockNumber": "48403724",
+      "gasUsed": "146583",
+      "effectiveGasPrice": "6000000"
+    },
+    "manage_import_0xf5af9ef61fc74b1ac01ec0b31b3e039bcc57a750219e09c3913d27c94e5d6d70": {
+      "hash": "0xf5af9ef61fc74b1ac01ec0b31b3e039bcc57a750219e09c3913d27c94e5d6d70",
+      "status": "success",
+      "blockNumber": "48403730",
+      "gasUsed": "272384",
+      "effectiveGasPrice": "6000000"
+    },
+    "manage_close_0x819749b0c4c426aedd8277e13836558aef1280f44dee540a315c89ec86af946f": {
+      "hash": "0x819749b0c4c426aedd8277e13836558aef1280f44dee540a315c89ec86af946f",
+      "status": "success",
+      "blockNumber": "48403740",
+      "gasUsed": "36192",
+      "effectiveGasPrice": "6000000"
+    },
+    "partial_claim_A": {
+      "hash": "0xae46b5934770573717735dfa7d10b83c88442c35d06d4afffda05b558963d8fb",
+      "status": "success",
+      "blockNumber": "48404000",
+      "gasUsed": "70011",
+      "effectiveGasPrice": "6000000"
+    },
+    "partial_claim_B": {
+      "hash": "0x8e7fbd71996b5407e575a440c1d590c8729fabfe03392080befa4aeca5f66e0e",
+      "status": "success",
+      "blockNumber": "48404004",
+      "gasUsed": "121311",
+      "effectiveGasPrice": "6000000"
+    },
+    "partial_claim_C": {
+      "hash": "0x3d48e0abe51d66776370ebe638a8fa9dbf2be1db64bbf6eee9620c930ea93b91",
+      "status": "success",
+      "blockNumber": "48404007",
+      "gasUsed": "67035",
+      "effectiveGasPrice": "6000000"
+    },
+    "final_claim_A": {
+      "hash": "0x34b25463a548b7419451ab9eb1087d7129fde64d48b56e228682bb22de249ff0",
+      "status": "success",
+      "blockNumber": "48404060",
+      "gasUsed": "68838",
+      "effectiveGasPrice": "6000000"
+    },
+    "final_claim_B": {
+      "hash": "0x713da6bb420a10914074683d7a6aaf3ad070905cbbb3bb05f06953d125910d84",
+      "status": "success",
+      "blockNumber": "48404064",
+      "gasUsed": "68838",
+      "effectiveGasPrice": "6000000"
+    },
+    "final_claim_C": {
+      "hash": "0xb24bf0af7e4e7f312731c9526f70f5b77d55cacd59befc3bba9c26f79e40413d",
+      "status": "success",
+      "blockNumber": "48404068",
+      "gasUsed": "61062",
+      "effectiveGasPrice": "6000000"
+    },
+    "withdraw_test_usdt": {
+      "hash": "0x759f05a30dc00d29cd426b3059e0e5b03203db37fecd6babc000dde22b12d7e9",
+      "status": "success",
+      "blockNumber": "48404072",
+      "gasUsed": "57260",
+      "effectiveGasPrice": "6000000"
+    },
+    "withdraw_test_usdc": {
+      "hash": "0xb8473a38be451a3b1b3d6d22567e0a59267c2fe5f3c3b5c5eeadfcb6ea35f16a",
+      "status": "success",
+      "blockNumber": "48404075",
+      "gasUsed": "57260",
+      "effectiveGasPrice": "6000000"
+    },
+    "withdraw_test_eth": {
+      "hash": "0xde8b6bb083d8118cb45f25ce09916a763274fc157f429143b2a6b745cd134124",
+      "status": "success",
+      "blockNumber": "48404078",
+      "gasUsed": "34951",
+      "effectiveGasPrice": "6000000"
+    }
+  },
+  "checks": {
+    "historical_total_350": {
+      "passed": true,
+      "actual": "350000000000000000000"
+    },
+    "historical_buyer_A": {
+      "passed": true,
+      "actual": "200000000000000000000"
+    },
+    "historical_buyer_B": {
+      "passed": true,
+      "actual": "50000000000000000000"
+    },
+    "historical_buyer_C": {
+      "passed": true,
+      "actual": "100000000000000000000"
+    },
+    "old_admin_cannot_pause": {
+      "passed": true,
+      "expectedReason": "OwnableUnauthorizedAccount"
+    },
+    "old_sale_still_active": {
+      "passed": true,
+      "actual": true
+    },
+    "old_sale_continued_to_352": {
+      "passed": true,
+      "actual": "352000000000000000000"
+    },
+    "existing_buyer_now_201": {
+      "passed": true,
+      "actual": "201000000000000000000"
+    },
+    "same_historical_source": {
+      "passed": true,
+      "actual": "0x049e8dF00ACb01f505cC1008d76A13745546beD5"
+    },
+    "fixed_historical_cap": {
+      "passed": true,
+      "actual": "350000000000000000000"
+    },
+    "fixed_snapshot_block": {
+      "passed": true,
+      "actual": "48403617"
+    },
+    "fifth_only_from_deployment": {
+      "passed": true,
+      "actual": 5
+    },
+    "historical_round_cannot_restart": {
+      "passed": true,
+      "expectedReason": "Historical round"
+    },
+    "unsealed_import_rejected": {
+      "passed": true,
+      "expectedReason": "Seal snapshot first"
+    },
+    "incomplete_snapshot_rejected": {
+      "passed": true,
+      "expectedReason": "Snapshot incomplete"
+    },
+    "snapshot_gross_registered": {
+      "passed": true,
+      "actual": "350000000000000000000"
+    },
+    "snapshot_is_sealed": {
+      "passed": true,
+      "actual": true
+    },
+    "existing_buyer_frozen_at_200": {
+      "passed": true,
+      "actual": "200000000000000000000"
+    },
+    "snapshot_cannot_be_rewritten": {
+      "passed": true,
+      "expectedReason": "Snapshot sealed"
+    },
+    "post_cutoff_buyer_cannot_migrate": {
+      "passed": true,
+      "expectedReason": "Not in snapshot"
+    },
+    "eth_purchase_cost": {
+      "passed": true,
+      "actual": "10000000000000"
+    },
+    "eth_purchase_oracle_conversion": {
+      "passed": true,
+      "actual": "32794727977200000"
+    },
+    "combined_allocation": {
+      "passed": true,
+      "actual": "200032794727977200000"
+    },
+    "sales_snapshot_not_double_counted": {
+      "passed": true,
+      "actual": "550032794727977200000"
+    },
+    "fifth_sold": {
+      "passed": true,
+      "actual": "200032794727977200000"
+    },
+    "usdt_received": {
+      "passed": true,
+      "actual": "75000000"
+    },
+    "usdc_received": {
+      "passed": true,
+      "actual": "75000000"
+    },
+    "eth_received": {
+      "passed": true,
+      "actual": "10000000000000"
+    },
+    "fifth_custody_is_funded": {
+      "passed": true,
+      "actual": "200032794727977200000"
+    },
+    "purchase_keeps_A_wallet_locked": {
+      "passed": true,
+      "actual": "201000000000000000000"
+    },
+    "purchase_keeps_B_wallet_locked": {
+      "passed": true,
+      "actual": "50000000000000000000"
+    },
+    "purchase_keeps_C_wallet_locked": {
+      "passed": true,
+      "actual": "100000000000000000000"
+    },
+    "before_cliff_claim_A_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "before_cliff_claim_B_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "before_cliff_claim_C_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "fifth_assets_cannot_back_history": {
+      "passed": true,
+      "expectedReason": "Allocation not funded"
+    },
+    "duplicate_import_rejected": {
+      "passed": true,
+      "expectedReason": "Legacy allocation already imported"
+    },
+    "duplicate_wallet_migration_rejected": {
+      "passed": true,
+      "expectedReason": "Legacy allocation already imported"
+    },
+    "legacy_allocated_350": {
+      "passed": true,
+      "actual": "350000000000000000000"
+    },
+    "legacy_settled_140": {
+      "passed": true,
+      "actual": "140000000000000000000"
+    },
+    "combined_remaining_obligation": {
+      "passed": true,
+      "actual": "410032794727977200000"
+    },
+    "combined_custody": {
+      "passed": true,
+      "actual": "410032794727977200000"
+    },
+    "history_plus_new_allocations": {
+      "passed": true,
+      "actual": "550032794727977200000"
+    },
+    "history_not_double_counted": {
+      "passed": true,
+      "actual": "550032794727977200000"
+    },
+    "old_sales_never_paused": {
+      "passed": true,
+      "actual": true
+    },
+    "partial_claim_accounting_A": {
+      "passed": true,
+      "actual": "73345358066924973333"
+    },
+    "partial_claim_accounting_B": {
+      "passed": true,
+      "actual": "61666666666666666666"
+    },
+    "partial_claim_accounting_C": {
+      "passed": true,
+      "actual": "144444444444444444444"
+    },
+    "final_claim_fully_settled_A": {
+      "passed": true,
+      "actual": "200032794727977200000"
+    },
+    "final_wallet_matches_A": {
+      "passed": true,
+      "actual": "201032794727977200000"
+    },
+    "duplicate_final_claim_A_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "final_claim_fully_settled_B": {
+      "passed": true,
+      "actual": "150000000000000000000"
+    },
+    "final_wallet_matches_B": {
+      "passed": true,
+      "actual": "150000000000000000000"
+    },
+    "duplicate_final_claim_B_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "final_claim_fully_settled_C": {
+      "passed": true,
+      "actual": "200000000000000000000"
+    },
+    "final_wallet_matches_C": {
+      "passed": true,
+      "actual": "200000000000000000000"
+    },
+    "duplicate_final_claim_C_rejected": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "final_obligation_zero": {
+      "passed": true,
+      "actual": "0"
+    },
+    "final_escrow_balance_zero": {
+      "passed": true,
+      "actual": "0"
+    },
+    "ended_sale_rejected": {
+      "passed": true,
+      "expectedReason": "Round not open"
+    }
+  },
+  "phases": {
+    "historySeeded": true,
+    "oldOwnerUnavailable": true,
+    "registered": true,
+    "purchased": true,
+    "imported": true,
+    "partialClaimed": true,
+    "completed": true
+  },
+  "deployments": {
+    "presale-v2-independent-base-sepolia-20261021-v1-fixtures": {
+      "completed": true
+    },
+    "presale-v2-independent-base-sepolia-20261021-v1": {
+      "completed": true
+    }
+  },
+  "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "buyers": {
+    "A": "0x0E6ddF90c25B38A059c9032dd5aa4590f37de436",
+    "B": "0xaeb6Aa39E55d36FA6F5Bfdb3F241C4fB9Cb6ffe3",
+    "C": "0x660f33419F990D376F25812DCa15f9cc119d2c3D"
+  },
+  "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+  "startedAt": "2026-10-21T09:36:09.641Z",
+  "initialAdminBalanceWei": "10736028663200667",
+  "addresses": {
+    "sugar": "0x45fa932a0C6DD62E8c7c9775096c630F1DA61d5F",
+    "usdt": "0xf91B9A5380d53cF4648f93ffE9AaFB07711e1b08",
+    "usdc": "0x2aea3890e3D82b37caF16A5F0724b7b5a9EBD27C",
+    "legacy": "0x049e8dF00ACb01f505cC1008d76A13745546beD5",
+    "presale": "0x8440117E66C09AA1Aa669F2bf77d410b8c5E0F48",
+    "vesting": "0xA96726087F78008e8cE80401615Cd2c199BaaEC0"
+  },
+  "snapshot": {
+    "version": 1,
+    "source": "0x049e8dF00ACb01f505cC1008d76A13745546beD5",
+    "chainId": 84532,
+    "blockNumber": "48403617",
+    "blockTimestamp": "1792575522",
+    "saleToken": "0x45fa932a0C6DD62E8c7c9775096c630F1DA61d5F",
+    "totalTokensSold": "350000000000000000000",
+    "rounds": [
+      {
+        "round": 1,
+        "price": "80000000000000000",
+        "sold": "125000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 2,
+        "price": "160000000000000000",
+        "sold": "50000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 3,
+        "price": "360000000000000000",
+        "sold": "100000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 4,
+        "price": "720000000000000000",
+        "sold": "75000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": true
+      }
+    ],
+    "records": [
+      {
+        "beneficiary": "0x0E6ddF90c25B38A059c9032dd5aa4590f37de436",
+        "amount": "200000000000000000000",
+        "alreadyClaimed": "40000000000000000000"
+      },
+      {
+        "beneficiary": "0x660f33419F990D376F25812DCa15f9cc119d2c3D",
+        "amount": "100000000000000000000",
+        "alreadyClaimed": "100000000000000000000"
+      },
+      {
+        "beneficiary": "0xaeb6Aa39E55d36FA6F5Bfdb3F241C4fB9Cb6ffe3",
+        "amount": "50000000000000000000",
+        "alreadyClaimed": "0"
+      }
+    ],
+    "legacySnapshot": {
+      "source": "0x049e8dF00ACb01f505cC1008d76A13745546beD5",
+      "chainId": "84532n",
+      "blockNumber": "48403617n",
+      "soldByRound": [
+        "125000000000000000000n",
+        "50000000000000000000n",
+        "100000000000000000000n",
+        "75000000000000000000n"
+      ]
+    }
+  },
+  "snapshotFile": "docs\\reports\\presale-v2-independent-base-sepolia-20261021-v1-snapshot.json",
+  "parameters": {
+    "PresaleV2Module": {
+      "saleToken": "0x45fa932a0C6DD62E8c7c9775096c630F1DA61d5F",
+      "usdt": "0xf91B9A5380d53cF4648f93ffE9AaFB07711e1b08",
+      "usdc": "0x2aea3890e3D82b37caF16A5F0724b7b5a9EBD27C",
+      "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+      "legacySnapshot": {
+        "source": "0x049e8dF00ACb01f505cC1008d76A13745546beD5",
+        "chainId": "84532n",
+        "blockNumber": "48403617n",
+        "soldByRound": [
+          "125000000000000000000n",
+          "50000000000000000000n",
+          "100000000000000000000n",
+          "75000000000000000000n"
+        ]
+      },
+      "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+      "maxEthPriceAge": "3600n",
+      "rounds": [
+        {
+          "price": "80000000000000000n",
+          "startTime": "1792557562n",
+          "endTime": "1792561162n"
+        },
+        {
+          "price": "160000000000000000n",
+          "startTime": "1792561162n",
+          "endTime": "1792564762n"
+        },
+        {
+          "price": "360000000000000000n",
+          "startTime": "1792564762n",
+          "endTime": "1792568362n"
+        },
+        {
+          "price": "720000000000000000n",
+          "startTime": "1792568362n",
+          "endTime": "1792571962n"
+        },
+        {
+          "price": "750000000000000000n",
+          "startTime": "1792571962n",
+          "endTime": "1792576162n"
+        }
+      ],
+      "tgeTimestamp": "1792576162n",
+      "cliffEndTimestamp": "1792576222n",
+      "vestingEndTimestamp": "1792576402n"
+    }
+  },
+  "schedule": {
+    "tge": "1792576162",
+    "cliff": "1792576222",
+    "end": "1792576402"
+  },
+  "ethPurchaseTokens": "32794727977200000",
+  "finishedAt": "2026-10-21T09:54:06.449Z",
+  "finalAdminBalanceWei": "10238766571179405",
+  "verifications": {
+    "presale-v2-independent-base-sepolia-20261021-v1-fixtures": {
+      "status": "verified",
+      "completedAt": "2026-10-21T09:44:21.491Z"
+    },
+    "presale-v2-independent-base-sepolia-20261021-v1": {
+      "status": "verified",
+      "completedAt": "2026-10-21T09:44:46.766Z"
+    }
+  }
+}

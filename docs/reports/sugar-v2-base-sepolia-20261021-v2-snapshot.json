@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "assetPlan": "new-token-burn-migration",
+  "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+  "chainId": 84532,
+  "blockNumber": "48405576",
+  "blockTimestamp": "1792579440",
+  "oldToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+  "totalSupply": "200000000000000000000000000",
+  "onchainHistoricalTotal": "350000000000000000000",
+  "manualPresaleTotal": "40000000000000000000",
+  "manualPresaleRecords": [
+    {
+      "beneficiary": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0",
+      "amountTokens": "40",
+      "reference": "0xf65c7f9a3b10463aa903ec133e913ed20386b545119dfb532a96abf24d6fcddb"
+    }
+  ],
+  "historicalTotal": "390000000000000000000",
+  "legacySnapshot": {
+    "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+    "chainId": "84532n",
+    "blockNumber": "48405576n",
+    "soldByRound": [
+      "125000000000000000000n",
+      "50000000000000000000n",
+      "100000000000000000000n",
+      "75000000000000000000n"
+    ]
+  },
+  "records": [
+    {
+      "beneficiary": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+      "amount": "650000000000000000000",
+      "presaleAmount": "0",
+      "custody": "contract_requires_execution_review"
+    },
+    {
+      "beneficiary": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+      "amount": "100000000000000000000",
+      "presaleAmount": "100000000000000000000",
+      "custody": "wallet"
+    },
+    {
+      "beneficiary": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+      "amount": "200000000000000000000",
+      "presaleAmount": "200000000000000000000",
+      "custody": "wallet"
+    },
+    {
+      "beneficiary": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+      "amount": "199998900000000000000000000",
+      "presaleAmount": "0",
+      "custody": "wallet"
+    },
+    {
+      "beneficiary": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+      "amount": "50000000000000000000",
+      "presaleAmount": "50000000000000000000",
+      "custody": "wallet"
+    },
+    {
+      "beneficiary": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0",
+      "amount": "100000000000000000000",
+      "presaleAmount": "40000000000000000000",
+      "custody": "wallet"
+    }
+  ]
+}

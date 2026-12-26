@@ -1,0 +1,56 @@
+{
+  "runId": "weekly-presale-vesting-base-sepolia-20261125-v1",
+  "chainId": 84532,
+  "status": "passed",
+  "transactions": {
+    "deploy": {
+      "hash": "0xfb57a27041ae9597cff63a043f261dd96bbe2c86a20e30c1bd6b495008528ac5",
+      "blockNumber": "63426650",
+      "status": "success",
+      "gasUsed": "1520780"
+    },
+    "authorize": {
+      "hash": "0xeaaba3b68d47a53144e102cbcf4e811b8161bebaf464bd9f9be605619d60201f",
+      "blockNumber": "63426685",
+      "status": "success",
+      "gasUsed": "47838"
+    },
+    "fund": {
+      "hash": "0xc71b1025edf6d18a40a2b53674e331cd4abaf155284a88a3093d338685cc64b3",
+      "blockNumber": "63426706",
+      "status": "success",
+      "gasUsed": "54318"
+    },
+    "register": {
+      "hash": "0x6af9a81749b17c94817617a8128ab1d418f8843efc39f7bb39af5324b7deca19",
+      "blockNumber": "63426726",
+      "status": "success",
+      "gasUsed": "262677"
+    }
+  },
+  "checks": {},
+  "phases": {},
+  "deployments": {},
+  "schedule": [
+    "2026-10-22T04:01:53.000Z",
+    "2026-11-30T00:00:00.000Z",
+    "2026-12-07T00:00:00.000Z",
+    "2026-12-14T00:00:00.000Z",
+    "2026-12-21T00:00:00.000Z",
+    "2026-12-28T00:00:00.000Z"
+  ],
+  "beneficiary": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "addresses": {
+    "vesting": "0x6D96BA7E8eD7F67805015af8c9d6474ea001De87",
+    "receipt": "0x2222C433cE01D5012d6d6Fe9Ce51a6693cAde868",
+    "token": "0x8D9Fa3e8F5E79868384a90e1885F0F519765C4D6"
+  },
+  "verification": {
+    "blockNumber": "63426726",
+    "backing": "150000000000000000000",
+    "outstanding": "150000000000000000000",
+    "receiptBalance": "150000000000000000000",
+    "claimable": "25000000000000000000",
+    "claimSimulation": "passed"
+  }
+}

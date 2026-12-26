@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+  "chainId": 84532,
+  "blockNumber": "48405576",
+  "blockTimestamp": "1792579440",
+  "saleToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+  "totalTokensSold": "350000000000000000000",
+  "rounds": [
+    {
+      "round": 1,
+      "price": "80000000000000000",
+      "sold": "125000000000000000000",
+      "cap": "50000000000000000000000000",
+      "isActive": false
+    },
+    {
+      "round": 2,
+      "price": "160000000000000000",
+      "sold": "50000000000000000000",
+      "cap": "50000000000000000000000000",
+      "isActive": false
+    },
+    {
+      "round": 3,
+      "price": "360000000000000000",
+      "sold": "100000000000000000000",
+      "cap": "50000000000000000000000000",
+      "isActive": false
+    },
+    {
+      "round": 4,
+      "price": "720000000000000000",
+      "sold": "75000000000000000000",
+      "cap": "50000000000000000000000000",
+      "isActive": true
+    }
+  ],
+  "records": [
+    {
+      "beneficiary": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+      "amount": "100000000000000000000",
+      "alreadyClaimed": null
+    },
+    {
+      "beneficiary": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+      "amount": "200000000000000000000",
+      "alreadyClaimed": null
+    },
+    {
+      "beneficiary": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+      "amount": "50000000000000000000",
+      "alreadyClaimed": null
+    }
+  ],
+  "legacySnapshot": {
+    "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+    "chainId": "84532n",
+    "blockNumber": "48405576n",
+    "soldByRound": [
+      "125000000000000000000n",
+      "50000000000000000000n",
+      "100000000000000000000n",
+      "75000000000000000000n"
+    ]
+  }
+}

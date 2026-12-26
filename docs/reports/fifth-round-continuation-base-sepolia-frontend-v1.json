@@ -1,0 +1,81 @@
+{
+  "runId": "fifth-round-continuation-base-sepolia-frontend-v1",
+  "chainId": 84532,
+  "status": "open",
+  "transactions": {
+    "pause_previous": {
+      "hash": "0x536ab7ac107c184a5b6ee27fbc78598dcb981a7ccfb8b975ba6ad1f25c4f5bdc",
+      "blockNumber": "59861469",
+      "status": "success",
+      "gasUsed": "27040"
+    },
+    "recover_inventory": {
+      "hash": "0xa5364d029189ac02604f32584188f272c480da6a37ffec30b2392be2161a9c31",
+      "blockNumber": "59861487",
+      "status": "success",
+      "gasUsed": "47350"
+    },
+    "upgrade_and_switch": {
+      "hash": "0x01e0d82cf5a304926169a815826d9ff2423ef2e628bb5fd648e669ea456f6571",
+      "blockNumber": "59861500",
+      "status": "success",
+      "gasUsed": "103904"
+    },
+    "fund_continuation": {
+      "hash": "0x22d21f389915bbf3c7de74fbfa5b3ca0d3903e9e3d1f5125d1051a4fc4b02962",
+      "blockNumber": "59861513",
+      "status": "success",
+      "gasUsed": "54330"
+    },
+    "start_continuation": {
+      "hash": "0x421da07805afabfcea078ec30ea00d049f395f57cda67661313770bc179502bc",
+      "blockNumber": "59861526",
+      "status": "success",
+      "gasUsed": "131696"
+    }
+  },
+  "checks": {
+    "same_receipt": {
+      "passed": true,
+      "actual": "0x01f986ECbBd96F3184AC786373108468cF3Fc3F6"
+    },
+    "same_allocations": {
+      "passed": true,
+      "actual": "1000000000000000000"
+    },
+    "previous_closed": {
+      "passed": true,
+      "actual": false
+    },
+    "no_deadline": {
+      "passed": true,
+      "actual": "0"
+    },
+    "continuation_open": {
+      "passed": true,
+      "actual": true
+    },
+    "inventory": {
+      "passed": true,
+      "actual": "4999000000000000000000"
+    }
+  },
+  "phases": {},
+  "deployments": {
+    "fifth-round-continuation-base-sepolia-frontend-v1": {
+      "completed": true
+    }
+  },
+  "addresses": {
+    "previousPresale": "0x55671c41CD4C1f1DbBbD65c8D927B08eBdbcbd49",
+    "presale": "0x21D179e27fbc40CF6D2EC27aa5c02c1Aa61cc7b9",
+    "token": "0xBf9a1Fe9950FE85fA6FE25B5C156d399Cf3e0Cde",
+    "vesting": "0x386c1161d82F16632375232A1E890814f4D171a0",
+    "receipt": "0x01f986ECbBd96F3184AC786373108468cF3Fc3F6",
+    "implementation": "0x35e2f68301C7F665bFcF8Ce1767274a5b37B3d54",
+    "usdt": "0x9bABBf9a1a2FF72a5F1f74A63386bd9BA1bDC069",
+    "usdc": "0x2F51a0C15AfEAeC939376F7fbD853F788F84ce3F",
+    "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1"
+  },
+  "price": "0.75"
+}

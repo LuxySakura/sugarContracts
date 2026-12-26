@@ -1,0 +1,128 @@
+{
+  "_format": "hh3-artifact-1",
+  "contractName": "MockV3Aggregator",
+  "sourceName": "contracts/mocks/MockV3Aggregator.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "_decimals",
+          "type": "uint8"
+        },
+        {
+          "internalType": "int256",
+          "name": "_initialAnswer",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestAnswer",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestUpdatedAt",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "_answer",
+          "type": "int256"
+        }
+      ],
+      "name": "updateAnswer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "updateTimestamp",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506040516101da3803806101da833981016040819052602b91604a565b5f805460ff191660ff9390931692909217909155600155426002556079565b5f5f60408385031215605a575f5ffd5b825160ff811681146069575f5ffd5b6020939093015192949293505050565b610154806100865f395ff3fe608060405234801561000f575f5ffd5b5060043610610060575f3560e01c8063313ce5671461006457806350d25bcd1461008757806351ab28a91461009e578063918e220d146100b3578063a87a20ce146100bc578063feaf968c146100d3575b5f5ffd5b5f546100709060ff1681565b60405160ff90911681526020015b60405180910390f35b61009060015481565b60405190815260200161007e565b6100b16100ac366004610107565b600255565b005b61009060025481565b6100b16100ca366004610107565b60015542600255565b600154600254604080515f80825260208201949094529081018290526060810191909152608081019190915260a00161007e565b5f60208284031215610117575f5ffd5b503591905056fea2646970667358221220cd9b63ad655b83ffff446adc24aeac4c21ae9dd1a5d183c47e2f63dd65cfb3cc64736f6c634300081b0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b5060043610610060575f3560e01c8063313ce5671461006457806350d25bcd1461008757806351ab28a91461009e578063918e220d146100b3578063a87a20ce146100bc578063feaf968c146100d3575b5f5ffd5b5f546100709060ff1681565b60405160ff90911681526020015b60405180910390f35b61009060015481565b60405190815260200161007e565b6100b16100ac366004610107565b600255565b005b61009060025481565b6100b16100ca366004610107565b60015542600255565b600154600254604080515f80825260208201949094529081018290526060810191909152608081019190915260a00161007e565b5f60208284031215610117575f5ffd5b503591905056fea2646970667358221220cd9b63ad655b83ffff446adc24aeac4c21ae9dd1a5d183c47e2f63dd65cfb3cc64736f6c634300081b0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/contracts/mocks/MockV3Aggregator.sol",
+  "buildInfoId": "solc-0_8_27-362c3c7270a5b1262965195ee09b506a16f3cdd3"
+}

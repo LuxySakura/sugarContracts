@@ -1,0 +1,6 @@
+{
+  "RoundVestingModule#SugarPresaleVestingUpgradeable": "0x54ff11Cb93Bee641F133b0D505c469c56dE7299f",
+  "RoundVestingModule#SugarVestingProxy": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241",
+  "RoundVestingModule#Vesting": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241",
+  "RoundVestingModule#SugarPresaleReceipt": "0x83E9757A79435E50e008D6909bfa07e247e7f830"
+}

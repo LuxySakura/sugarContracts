@@ -1,0 +1,22 @@
+{
+  "chainId": 84532,
+  "network": "Base Sepolia",
+  "token": "0xBf9a1Fe9950FE85fA6FE25B5C156d399Cf3e0Cde",
+  "presale": "0x55671c41CD4C1f1DbBbD65c8D927B08eBdbcbd49",
+  "vesting": "0x386c1161d82F16632375232A1E890814f4D171a0",
+  "receipt": "0x01f986ECbBd96F3184AC786373108468cF3Fc3F6",
+  "implementation": "0xEf0384030b6e4056fccA8269d95FfB836dca3684",
+  "usdt": "0x9bABBf9a1a2FF72a5F1f74A63386bd9BA1bDC069",
+  "usdc": "0x2F51a0C15AfEAeC939376F7fbD853F788F84ce3F",
+  "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+  "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "presaleMaxStage": 5,
+  "fifthCapTokens": "5000",
+  "priceUsd": "0.75",
+  "endTimestamp": "1800680400",
+  "endNewYorkExclusive": "2027-01-23T00:00:00-05:00",
+  "isOpen": true,
+  "allRoundSchedulesPending": true,
+  "note": "Fresh frontend environment. No actual historical buyers imported. Test payment tokens only.",
+  "sourceVerified": true
+}

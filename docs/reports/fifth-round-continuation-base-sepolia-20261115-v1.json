@@ -1,0 +1,279 @@
+{
+  "runId": "fifth-round-continuation-base-sepolia-20261115-v1",
+  "chainId": 84532,
+  "status": "passed",
+  "transactions": {
+    "fund_buyer": {
+      "hash": "0x03db334241b05fc1ebd0310b21a8d377cc66e749aa4cf1a96f2a57084283516d",
+      "blockNumber": "58991377",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_test_usdc": {
+      "hash": "0xc85ca3af4ffd03b50d5fb249871965a05814ecdbc2dfb565440b08c899f642df",
+      "blockNumber": "58991390",
+      "status": "success",
+      "gasUsed": "68379"
+    },
+    "approve_old_sale": {
+      "hash": "0xa8e4d0ef4d5549144d00ae62ce724e0512677ce2916a863618330042252a35a3",
+      "blockNumber": "58991402",
+      "status": "success",
+      "gasUsed": "46678"
+    },
+    "bind_old_sale": {
+      "hash": "0x0ddc200ca7114728371f1338cf2dd583909c5b4a662d0de845014d9b81ec8f12",
+      "blockNumber": "58991415",
+      "status": "success",
+      "gasUsed": "79669"
+    },
+    "authorize_vault": {
+      "hash": "0x63a3c553c005e09a537e744e3bf30b1cc5189d27d75561ae22c4894641b4b35f",
+      "blockNumber": "58991428",
+      "status": "success",
+      "gasUsed": "47826"
+    },
+    "fund_old_sale": {
+      "hash": "0xf27e0d5fe0a217830b071422f0156d16e92f93f104552327181a43a145ad2473",
+      "blockNumber": "58991441",
+      "status": "success",
+      "gasUsed": "54306"
+    },
+    "open_old_sale": {
+      "hash": "0x3f5b76dbedfaee9f6688bd5d21fae8d1a0eb2ec9bece194720db08429ecdd6ca",
+      "blockNumber": "58991453",
+      "status": "success",
+      "gasUsed": "77023"
+    },
+    "old_sale_purchase": {
+      "hash": "0x18d8aec9bb348a3d366715fbbebebc9445ea8db4a990705789f8e54fe3f17b85",
+      "blockNumber": "58991466",
+      "status": "success",
+      "gasUsed": "350848"
+    },
+    "pause_old_sale": {
+      "hash": "0xa952093eaadea14bed72b7a513b16b6f78fba3bbd59381d01b51be7e97bb0e2b",
+      "blockNumber": "58991482",
+      "status": "success",
+      "gasUsed": "27040"
+    },
+    "upgrade_and_bind_continuation": {
+      "hash": "0xd1639b66417c0e946c8a7b1a4135347702e672c9a8b32447c3fe81738cf42d1e",
+      "blockNumber": "58991495",
+      "status": "success",
+      "gasUsed": "103904"
+    },
+    "recover_old_inventory": {
+      "hash": "0x8d274f6b215942e16d1307d69d4271e50ca2cb02c85d87326725190f0d675045",
+      "blockNumber": "58991512",
+      "status": "success",
+      "gasUsed": "47338"
+    },
+    "fund_continuation": {
+      "hash": "0x5d68e78e7398eb25e47091c27275e52af3752d49d8dabff7c57ad2bf758e0d94",
+      "blockNumber": "58991525",
+      "status": "success",
+      "gasUsed": "54306"
+    },
+    "open_continuation": {
+      "hash": "0xa85f9e6e9c825f05a86fbb5d7ada46961a8f27ffdc65be9b38ac1f33885d638d",
+      "blockNumber": "58991538",
+      "status": "success",
+      "gasUsed": "131696"
+    },
+    "mint_test_usdt": {
+      "hash": "0x02666b7f6a5e8aebb5fed2fd74f19a2d99f244548493e56d8bcfb4bb2d9c6e53",
+      "blockNumber": "58991554",
+      "status": "success",
+      "gasUsed": "68379"
+    },
+    "approve_continuation_usdt": {
+      "hash": "0x9d0b449e271cec25bf34e2d8411cbd3d045c598861c7efc212afe91169081ff3",
+      "blockNumber": "58991567",
+      "status": "success",
+      "gasUsed": "46678"
+    },
+    "approve_continuation_usdc": {
+      "hash": "0xfa8543206b2f3e7b113b2374cd3b28ee438bc346299bad964ebaabfbb3aab9df",
+      "blockNumber": "58991580",
+      "status": "success",
+      "gasUsed": "46678"
+    },
+    "continue_with_eth": {
+      "hash": "0x35736d20eac85afc87c89709b430e1c5b5c5d2fbc9a19ed32af44cbd02fda5fb",
+      "blockNumber": "58992919",
+      "status": "success",
+      "gasUsed": "170298"
+    },
+    "continue_with_usdt": {
+      "hash": "0xfb41419990c5fc19de0f08d7e99cf109e4f32f5ea03b23b27d4137ea379620dc",
+      "blockNumber": "58992932",
+      "status": "success",
+      "gasUsed": "182859"
+    },
+    "continue_with_usdc": {
+      "hash": "0x9fdb841a758f30ab3397ae5821a284d12ef40a9984b34472312e7f8c7a69607f",
+      "blockNumber": "58992945",
+      "status": "success",
+      "gasUsed": "182771"
+    },
+    "manually_close": {
+      "hash": "0x5a85a73684371c5e206af063b7c71634a0cf6a676457ff6033b11ea804f70c42",
+      "blockNumber": "58992968",
+      "status": "success",
+      "gasUsed": "50650"
+    },
+    "set_unified_release": {
+      "hash": "0xe3011f94445099f9558ab74d70f6b17d45c51161b7d59da3f0d33d82870b249f",
+      "blockNumber": "58993202",
+      "status": "success",
+      "gasUsed": "129974"
+    },
+    "claim_all_round_five": {
+      "hash": "0x2a31aa98d241f1e450cf27fc57d1f47dca332ae909be64da827abe85b1a3385b",
+      "blockNumber": "58993215",
+      "status": "success",
+      "gasUsed": "148924"
+    }
+  },
+  "checks": {
+    "receipt_before_cutover": {
+      "passed": true,
+      "actual": "1000000000000000000"
+    },
+    "old_sale_must_close_first": {
+      "passed": true,
+      "expectedReason": "Close previous presale first"
+    },
+    "same_receipt_address": {
+      "passed": true,
+      "actual": "0x8c9D6E3Dd43E6a865697Bb2BB93A0FA672a71C7C"
+    },
+    "old_allocation_preserved": {
+      "passed": true,
+      "actual": "1000000000000000000"
+    },
+    "proxy_binds_continuation": {
+      "passed": true,
+      "actual": "0xFbe31DC164113628c854C38c18B14fa89317044C"
+    },
+    "fixed_price": {
+      "passed": true,
+      "actual": "750000000000000000"
+    },
+    "prior_sale_count_included": {
+      "passed": true,
+      "actual": "1000000000000000000"
+    },
+    "shared_cap": {
+      "passed": true,
+      "actual": "10000000000000000000"
+    },
+    "opened": {
+      "passed": true,
+      "actual": true
+    },
+    "no_end_timestamp": {
+      "passed": true,
+      "actual": "0"
+    },
+    "open_after_original_cutoff": {
+      "passed": true,
+      "actual": true
+    },
+    "old_sale_closed": {
+      "passed": true,
+      "actual": false
+    },
+    "schedule_rejected_while_open": {
+      "passed": true,
+      "expectedReason": "Close presale before scheduling"
+    },
+    "buyer_cannot_close": {
+      "passed": true,
+      "expectedReason": "OwnableUnauthorizedAccount"
+    },
+    "three_new_tokens": {
+      "passed": true,
+      "actual": "3000000000000000000"
+    },
+    "combined_receipts": {
+      "passed": true,
+      "actual": "4000000000000000000"
+    },
+    "combined_sold": {
+      "passed": true,
+      "actual": "4000000000000000000"
+    },
+    "vault_funding": {
+      "passed": true,
+      "actual": "4000000000000000000"
+    },
+    "combined_cap_enforced": {
+      "passed": true,
+      "expectedReason": "Round cap exceeded"
+    },
+    "claim_rejected_while_open": {
+      "passed": true,
+      "expectedReason": "Release schedule not set"
+    },
+    "closed_with_inventory_remaining": {
+      "passed": true,
+      "actual": "6000000000000000000"
+    },
+    "manual_close_disables_purchase": {
+      "passed": true,
+      "actual": false
+    },
+    "cannot_reopen": {
+      "passed": true,
+      "expectedReason": "Round ended"
+    },
+    "eth_closed": {
+      "passed": true,
+      "expectedReason": "Round not open"
+    },
+    "usdt_closed": {
+      "passed": true,
+      "expectedReason": "Round not open"
+    },
+    "usdc_closed": {
+      "passed": true,
+      "expectedReason": "Round not open"
+    },
+    "combined_sugar_delivered": {
+      "passed": true,
+      "actual": "4000000000000000000"
+    },
+    "receipts_burned": {
+      "passed": true,
+      "actual": "0"
+    },
+    "round_five_fully_claimed": {
+      "passed": true,
+      "actual": "4000000000000000000"
+    }
+  },
+  "phases": {
+    "cutover": true,
+    "purchases": true
+  },
+  "deployments": {
+    "fifth-round-continuation-base-sepolia-20261115-v1": {
+      "completed": true
+    }
+  },
+  "oldCutoff": "1794720447",
+  "buyer": "0x8a538258556E931A69BA441d439291EF623C8612",
+  "addresses": {
+    "oldSale": "0x39A08d273a0Fe15b03146313c1AF07cAcB919786",
+    "continuation": "0xFbe31DC164113628c854C38c18B14fa89317044C",
+    "token": "0x5eB1aeCA6E0a68B90b00AE811613a9677dE9865c",
+    "receipt": "0x8c9D6E3Dd43E6a865697Bb2BB93A0FA672a71C7C",
+    "proxy": "0x04a63557104A2c3D2b000382E3c81f02eF24408A",
+    "implementation": "0x1cF7E9C8Dbf22826337fDcF6bFdD558859771fEF",
+    "usdt": "0xC6517b7Be009845E9f1417eea7A2448eB5884F96",
+    "usdc": "0x71aeF4AF71a595aC203f488cd94Adb955af088dE",
+    "priceFeed": "0xf6a5b5D8CFfd7Bf7Acc0d4D6A19BfB4349FA6C1E"
+  }
+}

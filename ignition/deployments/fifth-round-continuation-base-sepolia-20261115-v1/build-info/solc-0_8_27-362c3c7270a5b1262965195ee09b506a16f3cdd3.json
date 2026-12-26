@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_27-362c3c7270a5b1262965195ee09b506a16f3cdd3",
+  "solcVersion": "0.8.27",
+  "solcLongVersion": "0.8.27+commit.40a35a09",
+  "userSourceNameMap": {
+    "contracts/mocks/MockV3Aggregator.sol": "project/contracts/mocks/MockV3Aggregator.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/mocks/MockV3Aggregator.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.27;\r\n\r\n/**\r\n * @title MockV3Aggregator\r\n */\r\ncontract MockV3Aggregator {\n    uint8 public decimals;\n    int256 public latestAnswer;\n    uint256 public latestUpdatedAt;\n\n    constructor(uint8 _decimals, int256 _initialAnswer) {\n        decimals = _decimals;\n        latestAnswer = _initialAnswer;\n        latestUpdatedAt = block.timestamp;\n    }\n\r\n    // 模拟 Chainlink 的 latestRoundData 函数\r\n    function latestRoundData()\r\n    external\r\n    view\r\n    returns (\r\n        uint80 roundId,\r\n        int256 answer,\r\n        uint256 startedAt,\r\n        uint256 updatedAt,\r\n        uint80 answeredInRound\r\n    )\r\n    {\n        return (0, latestAnswer, latestUpdatedAt, latestUpdatedAt, 0);\n    }\n\n    function updateAnswer(int256 _answer) public {\n        latestAnswer = _answer;\n        latestUpdatedAt = block.timestamp;\n    }\n\r\n    function updateTimestamp(uint256 timestamp) external {\r\n        latestUpdatedAt = timestamp;\r\n    }\r\n}\n"
+      }
+    }
+  }
+}

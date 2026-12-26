@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-21T15:43:25.279Z",
+  "rpc": "Base official public RPC",
+  "chainId": 8453,
+  "blockNumber": "52904028",
+  "deployer": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+  "configuredAdmin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+  "balanceWei": "47599992376643",
+  "balanceEth": "0.000047599992376643",
+  "gasPriceWei": "6000000",
+  "pendingNonce": 16,
+  "usdtDecimals": 6,
+  "usdcDecimals": 6,
+  "feedDecimals": 8,
+  "oraclePrice": "250752880000",
+  "oracleUpdatedAt": "1792597343",
+  "oracleAgeSeconds": "60",
+  "vestingAddress": "0x0000000000000000000000000000000000000000"
+}

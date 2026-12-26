@@ -1,0 +1,384 @@
+{
+  "runId": "sugar-v2-base-sepolia-20261021-v2",
+  "chainId": 84532,
+  "status": "stopped_for_scope_change",
+  "transactions": {
+    "match_legacy_200m_supply": {
+      "hash": "0x8f01d18f80df30a23bfcacc7f07ee11d5ef0e44bfe2215e5b510bd013507bb87",
+      "blockNumber": "48405354",
+      "status": "success",
+      "gasUsed": "38392"
+    },
+    "fund_A": {
+      "hash": "0x7dcc878b064520d0601f2ac2c071625d19f4e9d3876991e12bb7ecfe8b670ed2",
+      "blockNumber": "48405357",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_usdc_A": {
+      "hash": "0xfbec86779719490465f8fd33727bc7126fce11e0ce1fd7269dc7c8bbd96e0271",
+      "blockNumber": "48405360",
+      "status": "success",
+      "gasUsed": "68379"
+    },
+    "approve_legacy_A": {
+      "hash": "0x180ecd91c024c654456fa7077f84def0f033f1489fa1d904c975cd31552a8fec",
+      "blockNumber": "48405363",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "fund_B": {
+      "hash": "0xee5766de6e4472cc8f13c0f3966592c605ab7bfbb58ae1af6179fdc7147221d2",
+      "blockNumber": "48405366",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_usdc_B": {
+      "hash": "0xd859e1d6e2460a28b1deb721442f02b85e9e8b216b8fe74458c47acefd0d679a",
+      "blockNumber": "48405369",
+      "status": "success",
+      "gasUsed": "51279"
+    },
+    "approve_legacy_B": {
+      "hash": "0x60a7eea1ca646d250cce31e8d729b2c35accf513634587f829661210177340e3",
+      "blockNumber": "48405372",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "fund_C": {
+      "hash": "0x46d762b8b5b75196b1b41df24d6d4749136a6bac318f6866605a22424f5b28fb",
+      "blockNumber": "48405375",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_usdc_C": {
+      "hash": "0x8bc2920bfcd157bb37487de9e167b73750ca83f67896dbd486915b630cb5decc",
+      "blockNumber": "48405378",
+      "status": "success",
+      "gasUsed": "51279"
+    },
+    "approve_legacy_C": {
+      "hash": "0xc50c97211c9ddb1e8d1f2094dd5a1267942f2da67360d6b714afed9b579fb383",
+      "blockNumber": "48405381",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "fund_D": {
+      "hash": "0x79d87c0bfa72d9c3562397c016327c4ff3cf5a39b582cd1b6dc2f2e9fc894a07",
+      "blockNumber": "48405384",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_usdc_D": {
+      "hash": "0x8f205ec085edc19c1bd9fb7e0629297badc92813eedd3197b2d32d4cde4b0004",
+      "blockNumber": "48405387",
+      "status": "success",
+      "gasUsed": "51279"
+    },
+    "approve_legacy_D": {
+      "hash": "0x0b244bba6a6f117696287fe272b5d22c7cfd6f053014f3bb1111f40ee9a1c9a2",
+      "blockNumber": "48405390",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "old_inventory": {
+      "hash": "0x2df03e2439a3e75fa5436a43dd31eb5295fe9e2984713a1413910d72056887d3",
+      "blockNumber": "48405393",
+      "status": "success",
+      "gasUsed": "58408"
+    },
+    "authorize_original_presale": {
+      "hash": "0xdcb1920d3e06fb096ba8725d13dd4fd2dd4b27347e3648a54cd71f18a05539d4",
+      "blockNumber": "48405548",
+      "status": "success",
+      "gasUsed": "51500"
+    },
+    "start_old_1": {
+      "hash": "0x9785dd89613d2f22e7587b775331b71189f9d21b8cf98582e49113760cfd3ca0",
+      "blockNumber": "48405551",
+      "status": "success",
+      "gasUsed": "72049"
+    },
+    "buy_old_1": {
+      "hash": "0x246bb72e26507293eda3ec98f692d9d8b08a81a8e6afbe83cf75ceb1825abed6",
+      "blockNumber": "48405554",
+      "status": "success",
+      "gasUsed": "185430"
+    },
+    "start_old_2": {
+      "hash": "0x84ef7bb7a78c5831eada224674f4095fc8ebfbbae5e54b8d935bb6fd0b590e1a",
+      "blockNumber": "48405557",
+      "status": "success",
+      "gasUsed": "75541"
+    },
+    "buy_old_2": {
+      "hash": "0xae60f61eefc5370543d78527907279837cdffeea6157bf37327abfc8d4196448",
+      "blockNumber": "48405560",
+      "status": "success",
+      "gasUsed": "151218"
+    },
+    "start_old_3": {
+      "hash": "0xedaeee26515c0e6ed61f93f71121d94878b11068afe40cff8691913299435430",
+      "blockNumber": "48405563",
+      "status": "success",
+      "gasUsed": "75541"
+    },
+    "buy_old_3": {
+      "hash": "0x26080f7ece129b86972eb52ac8b88e9c046d2d9b066b97de814e34e634b9b78c",
+      "blockNumber": "48405566",
+      "status": "success",
+      "gasUsed": "151230"
+    },
+    "start_old_4": {
+      "hash": "0xbcfffe913a738ce21b0708a7156110689194e966145c025e6a3152c7b3fd0184",
+      "blockNumber": "48405569",
+      "status": "success",
+      "gasUsed": "75541"
+    },
+    "buy_old_4": {
+      "hash": "0xa5808a9372a606f4672e43bbbf49a7ae376433bf22644cdacbd7ce56e05273d7",
+      "blockNumber": "48405572",
+      "status": "success",
+      "gasUsed": "117042"
+    },
+    "ordinary_holder_D": {
+      "hash": "0xf65c7f9a3b10463aa903ec133e913ed20386b545119dfb532a96abf24d6fcddb",
+      "blockNumber": "48405575",
+      "status": "success",
+      "gasUsed": "58408"
+    },
+    "old_owner_unavailable": {
+      "hash": "0xfce93aac72c8b33bc6aac634d92cef6cf76b69ed6137fbc2b38427a890e9dffa",
+      "blockNumber": "48405583",
+      "status": "success",
+      "gasUsed": "28420"
+    },
+    "old_purchase_after_cutoff": {
+      "hash": "0x135bc62f943ba76f352bea84650ebb5917060b5a5ad40fc4d0973dcfcbe566a2",
+      "blockNumber": "48405586",
+      "status": "success",
+      "gasUsed": "99930"
+    }
+  },
+  "checks": {},
+  "phases": {
+    "history": true,
+    "unavailable": true,
+    "manualSnapshot": true
+  },
+  "deployments": {
+    "sugar-v2-base-sepolia-20261021-v1-fixtures": {
+      "completed": true
+    }
+  },
+  "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "buyers": {
+    "A": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+    "B": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+    "C": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+    "D": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0"
+  },
+  "startedAt": "2026-10-21T10:35:49.295Z",
+  "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+  "addresses": {
+    "oldToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+    "legacy": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+    "usdt": "0x9bABBf9a1a2FF72a5F1f74A63386bd9BA1bDC069",
+    "usdc": "0x2F51a0C15AfEAeC939376F7fbD853F788F84ce3F"
+  },
+  "history": {
+    "version": 1,
+    "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+    "chainId": 84532,
+    "blockNumber": "48405576",
+    "blockTimestamp": "1792579440",
+    "saleToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+    "totalTokensSold": "350000000000000000000",
+    "rounds": [
+      {
+        "round": 1,
+        "price": "80000000000000000",
+        "sold": "125000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 2,
+        "price": "160000000000000000",
+        "sold": "50000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 3,
+        "price": "360000000000000000",
+        "sold": "100000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": false
+      },
+      {
+        "round": 4,
+        "price": "720000000000000000",
+        "sold": "75000000000000000000",
+        "cap": "50000000000000000000000000",
+        "isActive": true
+      }
+    ],
+    "records": [
+      {
+        "beneficiary": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+        "amount": "100000000000000000000",
+        "alreadyClaimed": null
+      },
+      {
+        "beneficiary": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+        "amount": "200000000000000000000",
+        "alreadyClaimed": null
+      },
+      {
+        "beneficiary": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+        "amount": "50000000000000000000",
+        "alreadyClaimed": null
+      }
+    ],
+    "legacySnapshot": {
+      "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+      "chainId": "84532n",
+      "blockNumber": "48405576n",
+      "soldByRound": [
+        "125000000000000000000n",
+        "50000000000000000000n",
+        "100000000000000000000n",
+        "75000000000000000000n"
+      ]
+    }
+  },
+  "snapshot": {
+    "version": 1,
+    "assetPlan": "new-token-burn-migration",
+    "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+    "chainId": 84532,
+    "blockNumber": "48405576",
+    "blockTimestamp": "1792579440",
+    "oldToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+    "totalSupply": "200000000000000000000000000",
+    "onchainHistoricalTotal": "350000000000000000000",
+    "manualPresaleTotal": "40000000000000000000",
+    "manualPresaleRecords": [
+      {
+        "beneficiary": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0",
+        "amountTokens": "40",
+        "reference": "0xf65c7f9a3b10463aa903ec133e913ed20386b545119dfb532a96abf24d6fcddb"
+      }
+    ],
+    "historicalTotal": "390000000000000000000",
+    "legacySnapshot": {
+      "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+      "chainId": "84532n",
+      "blockNumber": "48405576n",
+      "soldByRound": [
+        "125000000000000000000n",
+        "50000000000000000000n",
+        "100000000000000000000n",
+        "75000000000000000000n"
+      ]
+    },
+    "records": [
+      {
+        "beneficiary": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+        "amount": "650000000000000000000",
+        "presaleAmount": "0",
+        "custody": "contract_requires_execution_review"
+      },
+      {
+        "beneficiary": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+        "amount": "100000000000000000000",
+        "presaleAmount": "100000000000000000000",
+        "custody": "wallet"
+      },
+      {
+        "beneficiary": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+        "amount": "200000000000000000000",
+        "presaleAmount": "200000000000000000000",
+        "custody": "wallet"
+      },
+      {
+        "beneficiary": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+        "amount": "199998900000000000000000000",
+        "presaleAmount": "0",
+        "custody": "wallet"
+      },
+      {
+        "beneficiary": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+        "amount": "50000000000000000000",
+        "presaleAmount": "50000000000000000000",
+        "custody": "wallet"
+      },
+      {
+        "beneficiary": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0",
+        "amount": "100000000000000000000",
+        "presaleAmount": "40000000000000000000",
+        "custody": "wallet"
+      }
+    ]
+  },
+  "snapshotFile": "docs/reports/sugar-v2-base-sepolia-20261021-v2-snapshot.json",
+  "fixtureDeploymentId": "sugar-v2-base-sepolia-20261021-v1-fixtures",
+  "parameters": {
+    "SugarV2Module": {
+      "legacyToken": "0xDfB7f6C3b70eF395e4231d63Af674aA32F5ef1Aa",
+      "legacySupplyAtSnapshot": "200000000000000000000000000n",
+      "usdt": "0x9bABBf9a1a2FF72a5F1f74A63386bd9BA1bDC069",
+      "usdc": "0x2F51a0C15AfEAeC939376F7fbD853F788F84ce3F",
+      "priceFeed": "0x4adc67696ba383f43dd60a9e78f2c97fbbfc7cb1",
+      "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+      "legacySnapshot": {
+        "source": "0x44c0d92cf37b2827b44B6398C5C2850dF48B6233",
+        "chainId": "84532n",
+        "blockNumber": "48405576n",
+        "soldByRound": [
+          "125000000000000000000n",
+          "50000000000000000000n",
+          "100000000000000000000n",
+          "75000000000000000000n"
+        ]
+      },
+      "rounds": [
+        {
+          "price": "80000000000000000n",
+          "startTime": "1792561664n",
+          "endTime": "1792565264n"
+        },
+        {
+          "price": "160000000000000000n",
+          "startTime": "1792565264n",
+          "endTime": "1792568864n"
+        },
+        {
+          "price": "360000000000000000n",
+          "startTime": "1792568864n",
+          "endTime": "1792572464n"
+        },
+        {
+          "price": "720000000000000000n",
+          "startTime": "1792572464n",
+          "endTime": "1792576064n"
+        },
+        {
+          "price": "750000000000000000n",
+          "startTime": "1792576064n",
+          "endTime": "1792580264n"
+        }
+      ],
+      "tgeTimestamp": "1792580264n",
+      "cliffEndTimestamp": "1792580324n",
+      "vestingEndTimestamp": "1792580504n"
+    }
+  },
+  "schedule": {
+    "tge": "1792580264",
+    "cliff": "1792580324",
+    "end": "1792580504"
+  },
+  "stopReason": "用户要求先专注第5期，迁移与锁仓暂缓；本记录不是完整演练通过报告。"
+}

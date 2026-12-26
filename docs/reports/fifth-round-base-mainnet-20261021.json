@@ -1,0 +1,126 @@
+{
+  "deploymentId": "sugar-fifth-round-base-v1",
+  "checkedAt": "2026-10-21T15:50:18.513Z",
+  "status": "deployed_and_source_verified_not_open",
+  "state": {
+    "chainId": 8453,
+    "blockNumber": "52904189",
+    "token": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+    "presale": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27",
+    "owner": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "totalSupply": "250000000000000000000000000",
+    "fifthRound": [
+      "750000000000000000",
+      "0",
+      "50000000000000000000000000",
+      false
+    ],
+    "window": [
+      "1782014400",
+      "1796101200"
+    ],
+    "vesting": "0x0000000000000000000000000000000000000000",
+    "isOpen": false,
+    "inventory": "50000000000000000000000000",
+    "tradingEnabled": false,
+    "tokenOwner": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "reserveHolder": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "reserveBalance": "200000000000000000000000000",
+    "transferAgent": true,
+    "totalTokensSold": "0"
+  },
+  "checks": {
+    "chainId": true,
+    "presaleOwner": true,
+    "tokenOwner": true,
+    "supply": true,
+    "inventory": true,
+    "migrationReserve": true,
+    "fifthPrice": true,
+    "fifthCap": true,
+    "noSales": true,
+    "deadline": true,
+    "vestingUnbound": true,
+    "saleClosed": true,
+    "tradingDisabled": true,
+    "saleToken": true,
+    "usdt": true,
+    "usdc": true,
+    "priceFeed": true,
+    "presaleTransferAgent": true,
+    "noOldContractDependency": true,
+    "allTransactionsConfirmed": true
+  },
+  "allChecksPassed": true,
+  "transactions": [
+    {
+      "operation": "FifthRoundModule#SugarCoinV2",
+      "hash": "0xb960cfc7776d84b09bfbda9a9f652d4838b4abbecdb52205aea6d4627e350a73",
+      "status": "success",
+      "blockNumber": "52904099",
+      "gasUsed": "892608",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "119698505994"
+    },
+    {
+      "operation": "FifthRoundModule#PresaleV2",
+      "hash": "0x31c053a6f6cf7e7142ce060264567ec0c7cea497fe9195f6ebcb8640c6e5b6c9",
+      "status": "success",
+      "blockNumber": "52904105",
+      "gasUsed": "2378899",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "263424511763"
+    },
+    {
+      "operation": "FifthRoundModule#FundFifthRound",
+      "hash": "0x832fd16338a63ad0d32df5524c58394a6a2591f595fb51c7855582f336efe710",
+      "status": "success",
+      "blockNumber": "52904112",
+      "gasUsed": "54318",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "3934799489"
+    },
+    {
+      "operation": "FifthRoundModule#SugarCoinV2.setTransferAgent",
+      "hash": "0x0b64003809f44ec68eca6db5f5c1b4040576b31004d6b44507d752e1fac46e68",
+      "status": "success",
+      "blockNumber": "52904114",
+      "gasUsed": "47826",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "3934799489"
+    },
+    {
+      "operation": "FifthRoundModule#ReserveForMigration",
+      "hash": "0x92fc47942402f487df81ec991fb6dec87ebb6b1bd20085c0c3e8d919f1e4eddd",
+      "status": "success",
+      "blockNumber": "52904121",
+      "gasUsed": "29630",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "3872960429"
+    },
+    {
+      "operation": "FifthRoundModule#SugarCoinV2.transferOwnership",
+      "hash": "0xfcba30ba910090eba54c8e28661d549f48fe6d000bb68d2f6ba7dcb0c5535478",
+      "status": "success",
+      "blockNumber": "52904127",
+      "gasUsed": "25930",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "4075833252"
+    }
+  ],
+  "localTests": {
+    "passed": 41,
+    "profile": "production",
+    "typescript": "passed"
+  },
+  "sourceVerification": {
+    "status": "verified",
+    "method": "Hardhat Ignition / Etherscan V2",
+    "verifiedAt": "2026-10-21T15:52:07.798Z",
+    "contracts": [
+      "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+      "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27"
+    ],
+    "logFile": "fifth-round-base-mainnet-source-verification-20261021.log"
+  }
+}

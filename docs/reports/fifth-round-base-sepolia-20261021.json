@@ -1,0 +1,195 @@
+{
+  "runId": "fifth-round-base-sepolia-20261021",
+  "chainId": 84532,
+  "status": "passed",
+  "transactions": {
+    "fund_test_buyer": {
+      "hash": "0xc9d12c24b3a7a81e09d329663df744389b9933721f827ff782bfcd0d3edcec4b",
+      "blockNumber": "48406083",
+      "status": "success",
+      "gasUsed": "21000"
+    },
+    "mint_buyer_USDT": {
+      "hash": "0x1edecc28f2994e87523e6c13902faea7eade86a281e105179a1ac9a6f76eba68",
+      "blockNumber": "48406086",
+      "status": "success",
+      "gasUsed": "68379"
+    },
+    "approve_USDT": {
+      "hash": "0xb165e64adeb7af524a92810ac7f409aed18b742022f8a056374a3b96dd9bf5fe",
+      "blockNumber": "48406089",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "mint_frontend_USDT": {
+      "hash": "0xd412e22b6c8758a55ee43bf616d5226e0e829e1ad0f5c4239509eca9d6b6c264",
+      "blockNumber": "48406092",
+      "status": "success",
+      "gasUsed": "51291"
+    },
+    "mint_buyer_USDC": {
+      "hash": "0xe282511f3280ccc5859a31eaf8fc52d8dc58d4c75b0070d0795485fe4a5c4dc4",
+      "blockNumber": "48406095",
+      "status": "success",
+      "gasUsed": "51279"
+    },
+    "approve_USDC": {
+      "hash": "0x4275e21a1485a3b2bf16879cc44c21f525447ce3f19e5a402202a1a938b8f7de",
+      "blockNumber": "48406098",
+      "status": "success",
+      "gasUsed": "46330"
+    },
+    "mint_frontend_USDC": {
+      "hash": "0x72b999920e9a657dfd7e68539bcb65f84172a814f7a610b41f4de4a816bd15f1",
+      "blockNumber": "48406101",
+      "status": "success",
+      "gasUsed": "51291"
+    },
+    "purchase_ETH": {
+      "hash": "0x9cfcdbab14221087258db2df1e0649f5feb2686c69c710f15b538ef8413af75e",
+      "blockNumber": "48406104",
+      "status": "success",
+      "gasUsed": "244583"
+    },
+    "purchase_USDT": {
+      "hash": "0xd621bc3bbbbdad0462f197ca421c2feea8a07b1ff8838739e066ec83fc4dd112",
+      "blockNumber": "48406107",
+      "status": "success",
+      "gasUsed": "146592"
+    },
+    "purchase_USDC": {
+      "hash": "0xdbb6f1a7a0a6d50d8073972bcb27604fbb53c836ff16ffba04478c703d2763f8",
+      "blockNumber": "48406110",
+      "status": "success",
+      "gasUsed": "146526"
+    },
+    "pause_for_check": {
+      "hash": "0x601fe249a2677de6796373989114234f7d9cef9c4acfac01fbf78aa60c04857d",
+      "blockNumber": "48406114",
+      "status": "success",
+      "gasUsed": "27040"
+    },
+    "reopen_for_frontend": {
+      "hash": "0x5d68e41e3d88ccb67c3b04195dc5c270008ec045b0fdc1a176ab58232e0cc678",
+      "blockNumber": "48406117",
+      "status": "success",
+      "gasUsed": "72153"
+    }
+  },
+  "checks": {
+    "testnet_supply_200m_plus_5000": {
+      "passed": true,
+      "actual": "200005000000000000000000000"
+    },
+    "fifth_quota_5000": {
+      "passed": true,
+      "actual": "5000000000000000000000"
+    },
+    "New_York_cutoff_2027_01_23": {
+      "passed": true,
+      "actual": "1800680400"
+    },
+    "no_legacy_dependency": {
+      "passed": true,
+      "actual": "0x0000000000000000000000000000000000000000"
+    },
+    "initially_disabled": {
+      "passed": true,
+      "actual": false
+    },
+    "cannot_open_without_receiver": {
+      "passed": true,
+      "expectedReason": "Bind vesting first"
+    },
+    "fifth_open_for_frontend": {
+      "passed": true,
+      "actual": true
+    },
+    "historical_round_not_available": {
+      "passed": true,
+      "expectedReason": "Historical round"
+    },
+    "ETH_oracle_price": {
+      "passed": true,
+      "actual": "32736336000000000"
+    },
+    "three_payments_counted_once": {
+      "passed": true,
+      "actual": "2032736336000000000"
+    },
+    "same_sale_total": {
+      "passed": true,
+      "actual": "2032736336000000000"
+    },
+    "receiver_allocation_funded": {
+      "passed": true,
+      "actual": "2032736336000000000"
+    },
+    "receiver_balance": {
+      "passed": true,
+      "actual": "2032736336000000000"
+    },
+    "buyer_tokens_remain_escrowed": {
+      "passed": true,
+      "actual": "0"
+    },
+    "USDT_received": {
+      "passed": true,
+      "actual": "750000"
+    },
+    "USDC_received": {
+      "passed": true,
+      "actual": "750000"
+    },
+    "no_early_claim": {
+      "passed": true,
+      "expectedReason": "Nothing to claim"
+    },
+    "paused_purchase_rejected": {
+      "passed": true,
+      "expectedReason": "Round not open"
+    },
+    "left_open_for_frontend": {
+      "passed": true,
+      "actual": true
+    }
+  },
+  "phases": {
+    "receiver": true,
+    "payments": true
+  },
+  "deployments": {
+    "sugar-fifth-round-base-sepolia-v1-receiver": {
+      "completed": true
+    }
+  },
+  "startedAt": "2026-10-21T10:59:48.144Z",
+  "addresses": {
+    "token": "0xD2FF732f04AeCcab1Ab6Ac141A938b1a7de740f3",
+    "presale": "0x732a4b249231C81C20778aA8065eD9e8ed37cd67",
+    "usdt": "0x9bABBf9a1a2FF72a5F1f74A63386bd9BA1bDC069",
+    "usdc": "0x2F51a0C15AfEAeC939376F7fbD853F788F84ce3F",
+    "priceFeed": "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1",
+    "vesting": "0x9428BF0dbA13714024be6c64DCac9Fa6Ae562c4e"
+  },
+  "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "receiver": "0x9428BF0dbA13714024be6c64DCac9Fa6Ae562c4e",
+  "buyer": "0x4789a91d7b0556075E38f7Ad929fEAE8Be12Ee28",
+  "ethTokens": "32736336000000000",
+  "remainingTokens": "4997967263664000000000",
+  "verifications": {
+    "sugar-fifth-round-base-sepolia-v1": {
+      "status": "verified",
+      "completedAt": "2026-10-21T11:02:30.547Z"
+    },
+    "sugar-fifth-round-base-sepolia-v1-receiver": {
+      "status": "verified",
+      "completedAt": "2026-10-21T11:02:45.143Z"
+    },
+    "sugar-v2-base-sepolia-20261021-v1-fixtures": {
+      "status": "verified",
+      "completedAt": "2026-10-21T11:03:01.192Z"
+    }
+  },
+  "finishedAt": "2026-10-21T11:03:01.543Z"
+}

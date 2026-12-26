@@ -1,0 +1,51 @@
+[dotenv@17.3.1] injecting env (29) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+
+Verifying contract "contracts/SugarPresaleVestingUpgradeable.sol:SugarPresaleVestingUpgradeable" for network base...
+
+=== Etherscan ===
+
+📤 Submitted source code for verification on Base Scan:
+
+  contracts/SugarPresaleVestingUpgradeable.sol:SugarPresaleVestingUpgradeable
+  Address: 0x54ff11Cb93Bee641F133b0D505c469c56dE7299f
+
+⏳ Waiting for verification result...
+
+
+✅ Contract verified successfully on Base Scan!
+
+  contracts/SugarPresaleVestingUpgradeable.sol:SugarPresaleVestingUpgradeable
+  Explorer: https://basescan.org/address/0x54ff11Cb93Bee641F133b0D505c469c56dE7299f#code
+
+Verifying contract "contracts/SugarVestingProxy.sol:SugarVestingProxy" for network base...
+
+=== Etherscan ===
+
+📤 Submitted source code for verification on Base Scan:
+
+  contracts/SugarVestingProxy.sol:SugarVestingProxy
+  Address: 0x7B12194Ef281698B66b87e5B527Cc417BB90a241
+
+⏳ Waiting for verification result...
+
+
+✅ Contract verified successfully on Base Scan!
+
+  contracts/SugarVestingProxy.sol:SugarVestingProxy
+  Explorer: https://basescan.org/address/0x7B12194Ef281698B66b87e5B527Cc417BB90a241#code
+[dotenv@17.3.1] injecting env (29) from .env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+
+=== Etherscan ===
+
+📤 Submitted source code for verification on Base Scan:
+
+  contracts/SugarPresaleReceipt.sol:SugarPresaleReceipt
+  Address: 0x83E9757A79435E50e008D6909bfa07e247e7f830
+
+⏳ Waiting for verification result...
+
+
+✅ Contract verified successfully on Base Scan!
+
+  contracts/SugarPresaleReceipt.sol:SugarPresaleReceipt
+  Explorer: https://basescan.org/address/0x83E9757A79435E50e008D6909bfa07e247e7f830#code

@@ -1,0 +1,21 @@
+{
+  "chainId": 84532,
+  "blockNumber": "48401631",
+  "timestamp": "1792571550",
+  "owner": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+  "escrow": "0xDC513c84c53C9A5834DF591845c1E261AAbEc708",
+  "legacySource": "0x6c28bd50E90D3584498fCC7eDA2c7b9B9F0aCF1F",
+  "totalCap": "250000000000000000000000000",
+  "fifthPrice": "750000000000000000",
+  "fifthCap": "50000000000000000000000000",
+  "tradingEnabled": false,
+  "vestingHasTransferRole": true,
+  "buyersHaveNoTransferRole": true,
+  "rejected": {
+    "unauthorized_inventory_withdrawal": "OwnableUnauthorizedAccount",
+    "unauthorized_purchase_registration": "Only presale",
+    "unauthorized_historical_import": "OwnableUnauthorizedAccount",
+    "ordinary_token_transfer_disabled": "Trading is currently disabled"
+  },
+  "status": "passed"
+}

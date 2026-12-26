@@ -1,0 +1,14 @@
+[
+  {
+    "deploymentId": "presale-v2-independent-base-sepolia-20261021-v1-fixtures",
+    "status": "verified",
+    "exitCode": 0,
+    "checkedAt": "2026-10-21T09:44:21.491Z"
+  },
+  {
+    "deploymentId": "presale-v2-independent-base-sepolia-20261021-v1",
+    "status": "verified",
+    "exitCode": 0,
+    "checkedAt": "2026-10-21T09:44:46.766Z"
+  }
+]

@@ -1,0 +1,326 @@
+{
+  "chainId": 8453,
+  "deploymentId": "sugar-round-vesting-base-v1",
+  "status": "passed",
+  "completedAt": "2026-10-22T05:33:47.378Z",
+  "blockNumber": "52928938",
+  "addresses": {
+    "chainId": 8453,
+    "network": "Base",
+    "token": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+    "presale": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27",
+    "usdt": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+    "vesting": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241",
+    "presaleMaxStage": 5,
+    "currentStage": 5,
+    "priceUsd": "0.75",
+    "fifthCapTokens": "50000000",
+    "totalSupplyTokens": "250000000",
+    "migrationReserveHolder": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "migrationReserveTokens": "200000000",
+    "startTimestamp": "1782014400",
+    "endTimestamp": "1796101200",
+    "endNewYorkExclusive": "2026-12-01T00:00:00-05:00",
+    "stablecoinDecimals": 6,
+    "tokenDecimals": 18,
+    "isOpen": true,
+    "note": "Round five is open. Purchases mint nontransferable pSUGAR. All release schedules are pending; claims are unavailable. Legacy migration is deferred.",
+    "sourceVerified": true,
+    "admin": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB",
+    "receipt": "0x83E9757A79435E50e008D6909bfa07e247e7f830",
+    "implementation": "0x54ff11Cb93Bee641F133b0D505c469c56dE7299f",
+    "allRoundSchedulesPending": true,
+    "historicalSource": "0x0000000000000000000000000000000000000000",
+    "claimTransferAgent": true,
+    "tradingEnabled": false,
+    "snapshotBlock": "52928938",
+    "updatedAt": "2026-10-22T05:33:47.378Z",
+    "abiFiles": {
+      "presale": "PresaleV2.abi.json",
+      "token": "SugarCoinV2.abi.json",
+      "vesting": "SugarPresaleVestingUpgradeable.abi.json",
+      "receipt": "SugarPresaleReceipt.abi.json"
+    }
+  },
+  "checks": {
+    "presaleOwner": {
+      "passed": true,
+      "actual": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB"
+    },
+    "vestingOwner": {
+      "passed": true,
+      "actual": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB"
+    },
+    "tokenOwner": {
+      "passed": true,
+      "actual": "0xE64eDE13945E1DfF11BE70B6657b5440BF3c4ADB"
+    },
+    "presaleReceiverIsProxy": {
+      "passed": true,
+      "actual": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241"
+    },
+    "vaultAuthorizedPresale": {
+      "passed": true,
+      "actual": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27"
+    },
+    "vaultAsset": {
+      "passed": true,
+      "actual": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8"
+    },
+    "vaultReceipt": {
+      "passed": true,
+      "actual": "0x83E9757A79435E50e008D6909bfa07e247e7f830"
+    },
+    "receiptIssuerIsProxy": {
+      "passed": true,
+      "actual": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241"
+    },
+    "historyDeferred": {
+      "passed": true,
+      "actual": "0x0000000000000000000000000000000000000000"
+    },
+    "fifthPrice": {
+      "passed": true,
+      "actual": "750000000000000000"
+    },
+    "fifthCap": {
+      "passed": true,
+      "actual": "50000000000000000000000000"
+    },
+    "vaultFifthCap": {
+      "passed": true,
+      "actual": "50000000000000000000000000"
+    },
+    "saleEnd": {
+      "passed": true,
+      "actual": "1796101200"
+    },
+    "receiverSaleEnd": {
+      "passed": true,
+      "actual": "1796101200"
+    },
+    "active": {
+      "passed": true,
+      "actual": true
+    },
+    "isRoundOpen": {
+      "passed": true,
+      "actual": true
+    },
+    "claimTransferAgent": {
+      "passed": true,
+      "actual": true
+    },
+    "globalTradingRemainsDisabled": {
+      "passed": true,
+      "actual": false
+    },
+    "totalSupply": {
+      "passed": true,
+      "actual": "250000000000000000000000000"
+    },
+    "remainingSaleInventoryCovered": {
+      "passed": true,
+      "actual": true
+    },
+    "receiptMatchesObligation": {
+      "passed": true,
+      "actual": "0"
+    },
+    "allocationAccounting": {
+      "passed": true,
+      "actual": "0"
+    },
+    "vaultBacking": {
+      "passed": true,
+      "actual": true
+    },
+    "round4Pending": {
+      "passed": true,
+      "actual": [
+        "0",
+        "0",
+        "0",
+        false
+      ]
+    },
+    "round4HistoryNotImported": {
+      "passed": true,
+      "actual": "0"
+    },
+    "round3Pending": {
+      "passed": true,
+      "actual": [
+        "0",
+        "0",
+        "0",
+        false
+      ]
+    },
+    "round3HistoryNotImported": {
+      "passed": true,
+      "actual": "0"
+    },
+    "round2Pending": {
+      "passed": true,
+      "actual": [
+        "0",
+        "0",
+        "0",
+        false
+      ]
+    },
+    "round2HistoryNotImported": {
+      "passed": true,
+      "actual": "0"
+    },
+    "round5Pending": {
+      "passed": true,
+      "actual": [
+        "0",
+        "0",
+        "0",
+        false
+      ]
+    },
+    "round1Pending": {
+      "passed": true,
+      "actual": [
+        "0",
+        "0",
+        "0",
+        false
+      ]
+    },
+    "round1HistoryNotImported": {
+      "passed": true,
+      "actual": "0"
+    },
+    "implementation": {
+      "passed": true,
+      "actual": "0x54ff11Cb93Bee641F133b0D505c469c56dE7299f"
+    },
+    "ethPurchaseSimulation": {
+      "passed": true,
+      "valueWei": "1",
+      "sentTransaction": false
+    },
+    "pendingRoundClaimRejected": {
+      "passed": true
+    }
+  },
+  "schedules": [
+    {
+      "round": 1,
+      "lockStart": "0",
+      "releaseStart": "0",
+      "releaseEnd": "0",
+      "configured": false,
+      "allocated": "0"
+    },
+    {
+      "round": 2,
+      "lockStart": "0",
+      "releaseStart": "0",
+      "releaseEnd": "0",
+      "configured": false,
+      "allocated": "0"
+    },
+    {
+      "round": 3,
+      "lockStart": "0",
+      "releaseStart": "0",
+      "releaseEnd": "0",
+      "configured": false,
+      "allocated": "0"
+    },
+    {
+      "round": 4,
+      "lockStart": "0",
+      "releaseStart": "0",
+      "releaseEnd": "0",
+      "configured": false,
+      "allocated": "0"
+    },
+    {
+      "round": 5,
+      "lockStart": "0",
+      "releaseStart": "0",
+      "releaseEnd": "0",
+      "configured": false,
+      "allocated": "0"
+    }
+  ],
+  "fifthRoundSold": "0",
+  "presaleInventory": "50000000000000000000000000",
+  "vaultBalance": "0",
+  "receiptSupply": "0",
+  "outstanding": "0",
+  "transactions": [
+    {
+      "action": "RoundVestingModule#SugarPresaleVestingUpgradeable",
+      "hash": "0xb93d56581a9fbbe771a3629742b69e183fad38a0e95c8e546f0975d58b4536dd",
+      "status": "success",
+      "blockNumber": "52928790",
+      "gasUsed": "2856603",
+      "l2FeeWei": "17139618000000",
+      "l1FeeWei": "26411742721"
+    },
+    {
+      "action": "RoundVestingModule#SugarVestingProxy",
+      "hash": "0x2c9b6b950dd5575324a5eb34358e1235e5f1319d0af587c9489e70b1f6cd4281",
+      "status": "success",
+      "blockNumber": "52928796",
+      "gasUsed": "831631",
+      "l2FeeWei": "4989786000000",
+      "l1FeeWei": "3154389233"
+    },
+    {
+      "action": "setVesting",
+      "hash": "0x9d82203b9f436d11a6f08b99238d99e3b383fb7fd176162812cd7c0fd34e6ccf",
+      "status": "success",
+      "blockNumber": "52928858",
+      "gasUsed": "63155",
+      "l2FeeWei": "378930000000",
+      "l1FeeWei": "356954193"
+    },
+    {
+      "action": "setPresale",
+      "hash": "0xc1f042ebdeed98b8c5b68c7af9a85763a9bee805fe0f3d8a0e491fd4279a38ca",
+      "status": "success",
+      "blockNumber": "52928871",
+      "gasUsed": "79657",
+      "l2FeeWei": "477942000000",
+      "l1FeeWei": "379879300"
+    },
+    {
+      "action": "setTransferAgent",
+      "hash": "0xbe0234ca75a1874073071d1791b26230346b2a8d7e99834ff6d0d94714f7346e",
+      "status": "success",
+      "blockNumber": "52928880",
+      "gasUsed": "47838",
+      "l2FeeWei": "287028000000",
+      "l1FeeWei": "392391689"
+    },
+    {
+      "action": "startRound",
+      "hash": "0xdf290bcc05b3d30ca921f5fa43e86b3de3a2f2fde2e288ecfecf0a1daf43189a",
+      "status": "success",
+      "blockNumber": "52928905",
+      "gasUsed": "77023",
+      "l2FeeWei": "462138000000",
+      "l1FeeWei": "374469694"
+    }
+  ],
+  "totalTransactionFeeEth": "0.00002376651182683",
+  "adminEthBalance": "0.000002859273139397",
+  "validation": {
+    "localRelatedTestsPassed": 17,
+    "typescript": "passed",
+    "priorBaseSepoliaChecksPassed": 37,
+    "mainnetPurchaseSent": false,
+    "sourceVerificationLog": "round-vesting-base-mainnet-source-verification-20261022.log"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "chainId": 84532,
+  "environment": "Base Sepolia / simulated data only",
+  "explorer": "https://sepolia.basescan.org",
+  "roles": {
+    "admin": "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+    "user": "0x6d849296cdaf0a074059BC3EF00A3eDAcFe4fbe1",
+    "operator": "0xB1443908DDcB9609C0E383a05f41751ccF4F1a4D",
+    "finance": "0x6bE83efb48bc0de18DE4c9A003bFD367aEB5CF11",
+    "publisher": "0xF97C440bAD0A1ac303a9E5750e78C12C721947F0"
+  },
+  "wallets": [
+    "0x0E6ddF90c25B38A059c9032dd5aa4590f37de436",
+    "0x8A631f184b529f5E575450FE3c5371E8E4513850",
+    "0xaeb6Aa39E55d36FA6F5Bfdb3F241C4fB9Cb6ffe3",
+    "0x660f33419F990D376F25812DCa15f9cc119d2c3D",
+    "0xed1C5B7a5c90E8e8184fca189C48fD864Ec18A8d"
+  ],
+  "addresses": {
+    "cash": "0x9497dFb23b0700aeD6B3FbFD55c2dC10C0e1154D",
+    "usdt": "0x542e3c1f8a4393dF145cA08471cB534Ab51A2237",
+    "oracle": "0xdC2dc5D5B668c6f80F298489aCb7a342C16ffB6f",
+    "supply": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+    "goods1000": "0xAe1Bd3Fd07F1B52BD0919978310988f151691559",
+    "commodity1000": "0x05a8364f800D5876EC51dfBdb00a83A1Cb8932d0",
+    "goods250": "0xb5731780171Bd9bB5948468B1Dea69548A4f57A6",
+    "commodity250": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2"
+  },
+  "types": {
+    "cash": "MockERC20",
+    "usdt": "MockERC20",
+    "oracle": "SugarPriceOracle",
+    "supply": "CommoditySupplyPool",
+    "goods1000": "SugarGoodsToken",
+    "commodity1000": "CommodityControllerV2",
+    "goods250": "SugarGoodsToken",
+    "commodity250": "CommodityControllerV2"
+  },
+  "transactions": {
+    "deploy-supply": {
+      "hash": "0xe8a1720f49dc45716890027cf96760b39e445262e5db361ed90ee9f1674b6ea5",
+      "role": "admin",
+      "nonce": 361,
+      "status": "success",
+      "blockNumber": 76734286,
+      "gasUsed": "1639192",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "6592012383",
+      "contractAddress": "0xB30d01c8ddedD28033C5f0eAc55098d062237233"
+    },
+    "supplyRole": {
+      "hash": "0x0055bad43538ba1c173005e88c2b5ed2668ea7552550d8ba981e658f363591d0",
+      "role": "admin",
+      "to": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+      "nonce": 362,
+      "status": "success",
+      "blockNumber": 76734293,
+      "gasUsed": "51528",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "168006412"
+    },
+    "pauseRole": {
+      "hash": "0x77e0faee85e9b8ad9b6080108c4c145ff0ed3138d6263a67f04cbbcfd90b64b2",
+      "role": "admin",
+      "to": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+      "nonce": 363,
+      "status": "success",
+      "blockNumber": 76734297,
+      "gasUsed": "51528",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "162736187"
+    },
+    "deploy-goods1000": {
+      "hash": "0x854f98f1f41db3e48719984fb9a488dedd52c6998846d076ae799ea080282cfc",
+      "role": "admin",
+      "nonce": 364,
+      "status": "success",
+      "blockNumber": 76734302,
+      "gasUsed": "745740",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "3396262740",
+      "contractAddress": "0xAe1Bd3Fd07F1B52BD0919978310988f151691559"
+    },
+    "deploy-commodity1000": {
+      "hash": "0xb8a37bbe3ee2f03c00d2e8c101be626b447a359506f5aa2eb880a733dd0dff27",
+      "role": "admin",
+      "nonce": 365,
+      "status": "success",
+      "blockNumber": 76734308,
+      "gasUsed": "3251139",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12273648310",
+      "contractAddress": "0x05a8364f800D5876EC51dfBdb00a83A1Cb8932d0"
+    },
+    "bind1000": {
+      "hash": "0x2b8d229a69a8f9051d51e818037f34de69123820584f8cacf64ce0147edb8f2f",
+      "role": "admin",
+      "to": "0xAe1Bd3Fd07F1B52BD0919978310988f151691559",
+      "nonce": 366,
+      "status": "success",
+      "blockNumber": 76734315,
+      "gasUsed": "47942",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "150703423"
+    },
+    "register1000": {
+      "hash": "0xa82e0cd6f48e9c73fb92f1c9da67cfe786da24fac0fb0f25cc06043c712d2f5c",
+      "role": "admin",
+      "to": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+      "nonce": 367,
+      "status": "success",
+      "blockNumber": 76734319,
+      "gasUsed": "67162",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "150703423"
+    },
+    "ops1000": {
+      "hash": "0xb01c27e08532b2b621e327a2def0c8614259d85af1e04deb1f38b44c13e602a3",
+      "role": "admin",
+      "to": "0x05a8364f800D5876EC51dfBdb00a83A1Cb8932d0",
+      "nonce": 368,
+      "status": "success",
+      "blockNumber": 76734324,
+      "gasUsed": "51529",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "162736187"
+    },
+    "deploy-goods250": {
+      "hash": "0x78b183a96ee4c3a7be334d753477c7aa5bd6cc014f70c4b6138fe11a7b211c41",
+      "role": "admin",
+      "nonce": 369,
+      "status": "success",
+      "blockNumber": 76734333,
+      "gasUsed": "745704",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "3391220203",
+      "contractAddress": "0xb5731780171Bd9bB5948468B1Dea69548A4f57A6"
+    },
+    "deploy-commodity250": {
+      "hash": "0xc412faff40c882592bb1b43f3bdc972065e4621d63033b0e6d0c1c2b6db563ca",
+      "role": "admin",
+      "nonce": 370,
+      "status": "success",
+      "blockNumber": 76734346,
+      "gasUsed": "3251139",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12273648310",
+      "contractAddress": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2"
+    },
+    "bind250": {
+      "hash": "0x52f0b767a199a686717a3c12ae79398cf456803a298e8d5db2bda78f0b88c723",
+      "role": "admin",
+      "to": "0xb5731780171Bd9bB5948468B1Dea69548A4f57A6",
+      "nonce": 371,
+      "status": "success",
+      "blockNumber": 76734352,
+      "gasUsed": "47942",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "150703423"
+    },
+    "register250": {
+      "hash": "0x8525e8822e6ef756ae9276ec695dda48100441a67e77e8114a67c26838fb7b50",
+      "role": "admin",
+      "to": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+      "nonce": 372,
+      "status": "success",
+      "blockNumber": 76734356,
+      "gasUsed": "67162",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "ops250": {
+      "hash": "0x7d0b2bda9b0f0713225bd2c8579f7bed288504ecefa9c58d21166ccf48e88fed",
+      "role": "admin",
+      "to": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2",
+      "nonce": 373,
+      "status": "success",
+      "blockNumber": 76734361,
+      "gasUsed": "51529",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "153886182"
+    },
+    "renew": {
+      "hash": "0xcfc3e66b5edf9c03439d82a57504f34af36d2d02ecc3f1ab19cd20d01d9826f8",
+      "role": "admin",
+      "to": "0xdC2dc5D5B668c6f80F298489aCb7a342C16ffB6f",
+      "nonce": 374,
+      "status": "success",
+      "blockNumber": 76734374,
+      "gasUsed": "32834",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "report": {
+      "hash": "0x60b6f9e28448364b787de2429f1d5f347b4dbdfc462574342fb38dda8f771caf",
+      "role": "operator",
+      "to": "0xB30d01c8ddedD28033C5f0eAc55098d062237233",
+      "nonce": 16,
+      "status": "success",
+      "blockNumber": 76734379,
+      "gasUsed": "176064",
+      "effectiveGasPrice": "6001170",
+      "l1Fee": "201569288"
+    },
+    "mintcash": {
+      "hash": "0x11cbf0e1ec0dbe9ede8db26629d3d99fcd825fd0676cc6e2ee8a521cfb7fb338",
+      "role": "admin",
+      "to": "0x9497dFb23b0700aeD6B3FbFD55c2dC10C0e1154D",
+      "nonce": 375,
+      "status": "success",
+      "blockNumber": 76734394,
+      "gasUsed": "34179",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "approvecash": {
+      "hash": "0x9de6553f26cbbefcb1ff9347727f8160331da1810a68969add07430d0e057a52",
+      "role": "user",
+      "to": "0x9497dFb23b0700aeD6B3FbFD55c2dC10C0e1154D",
+      "nonce": 26,
+      "status": "success",
+      "blockNumber": 76734398,
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "buyWithUSDC": {
+      "hash": "0x8e3f3da0779e35c001b8c765232436d0dbe24c7b13eaef082a25a054c0264a4a",
+      "role": "user",
+      "to": "0x05a8364f800D5876EC51dfBdb00a83A1Cb8932d0",
+      "nonce": 27,
+      "status": "success",
+      "blockNumber": 76734403,
+      "gasUsed": "188670",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "mintusdt": {
+      "hash": "0x7f1c9520de639ef69c4b175c655a57250ba28331c7265b6aed177ed99fe9941e",
+      "role": "admin",
+      "to": "0x542e3c1f8a4393dF145cA08471cB534Ab51A2237",
+      "nonce": 376,
+      "status": "success",
+      "blockNumber": 76734409,
+      "gasUsed": "68379",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "approveusdt": {
+      "hash": "0x1b3c1fd3d7850b11e6f32c43e8bf54325edd3d17ac36f833341fbb3ce1a1f8ff",
+      "role": "user",
+      "to": "0x542e3c1f8a4393dF145cA08471cB534Ab51A2237",
+      "nonce": 28,
+      "status": "success",
+      "blockNumber": 76734413,
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "buyWithUSDT": {
+      "hash": "0x4f55577c3e103a7ff5ec9f3db2e0070cbfaf18459ec5e11c806f577839b3fa8b",
+      "role": "user",
+      "to": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2",
+      "nonce": 29,
+      "status": "success",
+      "blockNumber": 76734418,
+      "gasUsed": "183959",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "142507790"
+    },
+    "buyWithETH": {
+      "hash": "0xb766201f9b2dbefa895e9be48bbf8ceb03ad7cf36849d0ceb4b8d6b47b84f0af",
+      "role": "admin",
+      "to": "0x05a8364f800D5876EC51dfBdb00a83A1Cb8932d0",
+      "nonce": 377,
+      "status": "success",
+      "value": "648691222146976",
+      "blockNumber": 76734425,
+      "gasUsed": "159656",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "136886674"
+    },
+    "escrowApproval": {
+      "hash": "0x461ee1fef073dcbaefb634e4fc1e1b187824d18f600bf8f6d32cbf02ef7ed54c",
+      "role": "user",
+      "to": "0xb5731780171Bd9bB5948468B1Dea69548A4f57A6",
+      "nonce": 30,
+      "status": "success",
+      "blockNumber": 76734434,
+      "gasUsed": "46329",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "136886674"
+    },
+    "pickup": {
+      "hash": "0x32a46b2059ccb447c66426bb262423404cbc0dc6e9266d13673403176db48206",
+      "role": "user",
+      "to": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2",
+      "nonce": 31,
+      "status": "success",
+      "blockNumber": 76734438,
+      "gasUsed": "201010",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "136886674"
+    },
+    "refundApproval": {
+      "hash": "0xc34fa2e428b065020aa933817e9c10e77bcbe8a5dc3a8337070e8e576ffe2ac9",
+      "role": "finance",
+      "to": "0x9497dFb23b0700aeD6B3FbFD55c2dC10C0e1154D",
+      "nonce": 14,
+      "status": "success",
+      "blockNumber": 76734446,
+      "gasUsed": "46330",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "136886674"
+    },
+    "refundOffer": {
+      "hash": "0xf1d74da21a7d91c97f88ba2c107511e7d83791e344226f87c43d76559718f3b5",
+      "role": "finance",
+      "to": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2",
+      "nonce": 15,
+      "status": "success",
+      "blockNumber": 76734450,
+      "gasUsed": "179617",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "139800854"
+    },
+    "refundAccept": {
+      "hash": "0xf7c71b67adf9bd498499235544cdf191df5dabbd981c32fbc2f503170e51a13a",
+      "role": "user",
+      "to": "0xBF8a1604DBb2e08F36a49E4449C477c96e16F4e2",
+      "nonce": 32,
+      "status": "success",
+      "blockNumber": 76734455,
+      "gasUsed": "139898",
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "136886674"
+    }
+  },
+  "checks": {
+    "oracleUpdater": true,
+    "expectedTestPrice": true,
+    "ethRate": true,
+    "bound1000": true,
+    "bound250": true,
+    "priceLive": true,
+    "capacity": true,
+    "stalePrice": true,
+    "wrongReport": true,
+    "badStep": true,
+    "purchased-0x9497dFb23b0700aeD6B3FbFD55c2dC10C0e1154D": true,
+    "purchased-0x542e3c1f8a4393dF145cA08471cB534Ab51A2237": true,
+    "purchased-0x0000000000000000000000000000000000000000": true,
+    "noETHRetained": true,
+    "testBuyer": true,
+    "refund": true,
+    "supplyAfter": true
+  },
+  "stages": [
+    "swapSetup",
+    "swapSmoke"
+  ],
+  "rejections": {
+    "stalePrice": "Price changed",
+    "wrongReport": "Insufficient supply",
+    "badStep": "Invalid step"
+  }
+}

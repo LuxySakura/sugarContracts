@@ -1,0 +1,35 @@
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🛡️ auth for agents: https://vestauth.com
+
+Verifying contract "contracts/SugarCoinV2.sol:SugarCoinV2" for network base...
+
+=== Etherscan ===
+
+📤 Submitted source code for verification on Base Scan:
+
+  contracts/SugarCoinV2.sol:SugarCoinV2
+  Address: 0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8
+
+⏳ Waiting for verification result...
+
+
+✅ Contract verified successfully on Base Scan!
+
+  contracts/SugarCoinV2.sol:SugarCoinV2
+  Explorer: https://basescan.org/address/0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8#code
+
+Verifying contract "contracts/PresaleV2.sol:PresaleV2" for network base...
+
+=== Etherscan ===
+
+📤 Submitted source code for verification on Base Scan:
+
+  contracts/PresaleV2.sol:PresaleV2
+  Address: 0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27
+
+⏳ Waiting for verification result...
+
+
+✅ Contract verified successfully on Base Scan!
+
+  contracts/PresaleV2.sol:PresaleV2
+  Explorer: https://basescan.org/address/0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27#code

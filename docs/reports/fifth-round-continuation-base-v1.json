@@ -1,0 +1,146 @@
+{
+  "runId": "fifth-round-continuation-base-v1",
+  "chainId": 8453,
+  "status": "open",
+  "transactions": {
+    "deploy_PresaleV2Continuation": {
+      "hash": "0x71c9ddb1cc56ef6184163c7709cc4188d76d26275381a788a033552b8bed0314",
+      "blockNumber": "58550051",
+      "status": "success"
+    },
+    "deploy_SugarPresaleVestingContinuation": {
+      "hash": "0x79d860dc8d714f6c5edb153e74121d9892b6a691a1d1139b0212bdf2d040d834",
+      "blockNumber": "58550062",
+      "status": "success"
+    },
+    "pause_previous": {
+      "hash": "0x009681f9ff28f7f5a961482ecbac18653103f1f255921cbdc4832573f47cdbb8",
+      "blockNumber": "58551753",
+      "status": "success",
+      "gasUsed": "27040"
+    },
+    "recover_inventory": {
+      "hash": "0x1de1bce221431fae7d23ecbebda70b3762c18b6dc4d795b3754fb6027345be10",
+      "blockNumber": "58551768",
+      "status": "success",
+      "gasUsed": "47350"
+    },
+    "upgrade_and_switch": {
+      "hash": "0x1ad33e7540f92cf44ccaae0b548c012582365bec5d6c51778ec84cef8d421dd4",
+      "blockNumber": "58551780",
+      "status": "success",
+      "gasUsed": "103904"
+    },
+    "fund_continuation": {
+      "hash": "0x9f677bf0f47bb3bccb4a96c6ae3f4fef93151cf59084f5d6134c310c4ce82c2c",
+      "blockNumber": "58551794",
+      "status": "success",
+      "gasUsed": "54330"
+    },
+    "start_continuation": {
+      "hash": "0x8ef4b5f347ff497668bf4256c218107bd15af35b505d774356a7558209c7d11f",
+      "blockNumber": "58551807",
+      "status": "success",
+      "gasUsed": "91896"
+    }
+  },
+  "checks": {
+    "successor_price": {
+      "passed": true,
+      "actual": "750000000000000000"
+    },
+    "no_deadline": {
+      "passed": true,
+      "actual": "0"
+    },
+    "inactive_on_deploy": {
+      "passed": true,
+      "actual": false
+    },
+    "successor_vault": {
+      "passed": true,
+      "actual": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241"
+    },
+    "successor_previous_sale": {
+      "passed": true,
+      "actual": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27"
+    },
+    "prior_allocations": {
+      "passed": true,
+      "actual": "0"
+    },
+    "inventory_to_move": {
+      "passed": true,
+      "actual": "50000000000000000000000000"
+    },
+    "same_receipt": {
+      "passed": true,
+      "actual": "0x83E9757A79435E50e008D6909bfa07e247e7f830"
+    },
+    "proxy_binds_successor": {
+      "passed": true,
+      "actual": "0xa862D7577C81723814BE7E02F052F6c00F3637Ac"
+    },
+    "same_allocations": {
+      "passed": true,
+      "actual": "0"
+    },
+    "funded_remaining_inventory": {
+      "passed": true,
+      "actual": "50000000000000000000000000"
+    },
+    "old_closed": {
+      "passed": true,
+      "actual": false
+    },
+    "continuation_open": {
+      "passed": true,
+      "actual": true
+    },
+    "active_price": {
+      "passed": true,
+      "actual": "750000000000000000"
+    },
+    "shared_sale_accounting": {
+      "passed": true,
+      "actual": "0"
+    },
+    "remaining_inventory": {
+      "passed": true,
+      "actual": "50000000000000000000000000"
+    },
+    "old_inventory_empty": {
+      "passed": true,
+      "actual": "0"
+    },
+    "administrator_can_close": {
+      "passed": true,
+      "actual": true
+    },
+    "non_administrator_cannot_close": {
+      "passed": true,
+      "actual": true
+    },
+    "eth_purchase_simulation": {
+      "passed": true,
+      "actual": "0xa862D7577C81723814BE7E02F052F6c00F3637Ac"
+    }
+  },
+  "phases": {},
+  "deployments": {
+    "fifth-round-continuation-base-v1": {
+      "completed": true
+    }
+  },
+  "addresses": {
+    "previousPresale": "0x0606F5E7A1E5002e2eCA28d1dDb240ca7941CA27",
+    "presale": "0xa862D7577C81723814BE7E02F052F6c00F3637Ac",
+    "implementation": "0x5E6c52e83E26Ccc3B7877a2b0cD13543Feac2Ba2",
+    "token": "0x535c8F06Ef496c6d95527Df7A154FDE5E128f7B8",
+    "vesting": "0x7B12194Ef281698B66b87e5B527Cc417BB90a241",
+    "receipt": "0x83E9757A79435E50e008D6909bfa07e247e7f830",
+    "usdt": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "priceFeed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70"
+  }
+}
