@@ -2,12 +2,18 @@
 /node_modules
 /.pnpm-store
 /.corepack
+npm-debug.log*
+pnpm-debug.log*
 
 # Environment variables
 .env
 .env.local
 .env.*
 !.env.example
+
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # IDE files
 /.idea/
@@ -20,6 +26,28 @@
 
 # Hardhat cache
 /cache
+
+# Generated Ignition deployment parameters
+/ignition/parameters/generated/
+
+# Private presale inputs, vesting allocations and generated claims
+/config/manual-presale.json
+/config/presale-book.json
+/config/vesting-allocations.json
+/config/generated/
+
+# Mainnet buyer records, wallet balances and migration inputs
+/docs/reports/presale-v2-independent-base-mainnet-buyers-*.json
+/docs/reports/presale-v2-independent-base-mainnet-preparation-*.json
+/docs/reports/presale-v2-independent-base-mainnet-snapshot-*.json
+/docs/reports/presale-v2-independent-base-mainnet-source-logs-*.json
+/docs/reports/presale-v2-mainnet-preparation-*.json
+/docs/reports/sugar-v2-mainnet-holder-candidates-*.json
+/docs/reports/sugar-v2-mainnet-migration-snapshot-*.json
+/docs/reports/sugar-v2-mainnet-token-logs-*.json
+
+# Partial writes only. Keep deployment journals and verification logs.
+/docs/reports/*.json.tmp
 
 # Type generation
 /types
